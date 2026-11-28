@@ -3,42 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#0b0f19">
+    <meta name="theme-color" content="#0B0E17">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="KOKI sub AI✨️">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>KOKI sub AI✨️ — Zero-Freeze Sinhala + English Studio</title>
+    <title>KOKI sub AI✨️ — Zero-Freeze Sinhala + English Subtitle Studio</title>
 
-    <!-- Non-blocking Graceful Sinhala & English Google Fonts -->
+    <!-- Sinhala & English Google Fonts (Non-blocking load) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@700;800&family=Gemunu+Libre:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@600;700;800;900&family=Yaldevi:wght@600;700&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@700;800&family=Gemunu+Libre:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@600;700;800;900&family=Poppins:wght@600;700;800;900&family=Yaldevi:wght@600;700&display=swap" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@700;800&family=Gemunu+Libre:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@600;700;800;900&family=Yaldevi:wght@600;700&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@700;800&family=Gemunu+Libre:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@600;700;800;900&family=Poppins:wght@600;700;800;900&family=Yaldevi:wght@600;700&display=swap">
     </noscript>
 
     <style>
         /* =====================================================================
-           KOKI sub AI✨️ — ULTRA-LIGHTWEIGHT ZERO-FREEZE VANILLA CSS
-           Theme: #0b0f19 base, #f5b700 gold, #00d2ff cyan, #a855f7 purple
-           Zero Tailwind CDN, zero backdrop-filter blur, solid GPU surfaces
+           KOKI sub AI✨️ — PURE VANILLA ZERO-FREEZE DARK STUDIO CSS
+           Zero Tailwind CDN • Zero Font Awesome • Zero backdrop-filter: blur
         ===================================================================== */
         :root {
-            --bg-base: #0b0f19;
-            --bg-surface: #131929;
-            --bg-elevated: #1c2438;
-            --border: #28334e;
-            --border-hi: #3a4a70;
-            --text-1: #f8fafc;
-            --text-2: #94a3b8;
-            --text-3: #64748b;
-            --gold: #f5b700;
-            --gold-hi: #ffd13b;
-            --cyan: #00d2ff;
-            --purple: #a855f7;
-            --green: #22c55e;
-            --red: #ef4444;
+            --bg-base: #0B0E17;
+            --bg-card: #141926;
+            --bg-elevated: #1D2436;
+            --bg-input: #0E1320;
+            --border: #26314A;
+            --border-hi: #39486B;
+            --text-1: #F8FAFC;
+            --text-2: #94A3B8;
+            --text-3: #64748B;
+            --gold: #F5B700;
+            --gold-hi: #FFD23F;
+            --cyan: #22D3EE;
+            --magenta: #E879F9;
+            --green: #22C55E;
+            --red: #EF4444;
             --r-sm: 8px;
             --r-md: 12px;
             --r-lg: 16px;
@@ -77,19 +77,31 @@
         }
 
         button:active:not(:disabled) { transform: scale(0.96); }
-        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        button:disabled { opacity: 0.48; cursor: not-allowed; }
         .hidden { display: none !important; }
 
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: var(--bg-base); }
         ::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 99px; }
 
+        /* Keep previewVideo attached & subtly rendered so Android Chrome hardware decoder never stalls */
+        .attached-video-decoder {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 2px;
+            opacity: 0.001;
+            pointer-events: none;
+            z-index: -1;
+        }
+
         /* ==================== HEADER ==================== */
         .app-header {
             position: sticky;
             top: 0;
             z-index: 40;
-            background-color: var(--bg-surface);
+            background-color: var(--bg-card);
             border-bottom: 1px solid var(--border);
             padding: 10px 12px;
         }
@@ -114,14 +126,14 @@
             width: 38px;
             height: 38px;
             border-radius: 11px;
-            background: linear-gradient(145deg, #251d07, #0b0f19);
+            background: linear-gradient(145deg, #2B2108, #0B0E17);
             border: 1.5px solid var(--gold);
-            box-shadow: 0 0 12px rgba(245, 183, 0, 0.28);
+            box-shadow: 0 0 14px rgba(245, 183, 0, 0.32), inset 0 0 8px rgba(34, 211, 238, 0.15);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 900;
             color: var(--gold);
             letter-spacing: -0.04em;
@@ -146,8 +158,8 @@
 
         .c-gold { color: var(--gold); }
         .c-cyan { color: var(--cyan); }
-        .c-purple { color: var(--purple); }
-        .c-green { color: #4ade80; }
+        .c-magenta { color: var(--magenta); }
+        .c-green { color: #4ADE80; }
         .c-muted { color: var(--text-2); }
 
         .brand-sub {
@@ -166,7 +178,7 @@
             flex-shrink: 0;
         }
 
-        /* ==================== BUTTONS & PRIMITIVES ==================== */
+        /* ==================== BUTTONS & UTILITIES ==================== */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -178,24 +190,25 @@
             font-size: 12px;
             font-weight: 700;
             white-space: nowrap;
+            text-decoration: none;
         }
 
         .btn-gold {
             background: linear-gradient(135deg, var(--gold-hi), var(--gold));
-            color: #0b0f19;
-            box-shadow: 0 3px 12px rgba(245, 183, 0, 0.25);
+            color: #0B0E17;
+            box-shadow: 0 3px 12px rgba(245, 183, 0, 0.24);
         }
 
         .btn-cyan {
-            background-color: rgba(0, 210, 255, 0.14);
-            border: 1px solid rgba(0, 210, 255, 0.42);
+            background-color: rgba(34, 211, 238, 0.14);
+            border: 1px solid rgba(34, 211, 238, 0.42);
             color: var(--cyan);
         }
 
-        .btn-purple {
-            background-color: rgba(168, 85, 247, 0.16);
-            border: 1px solid rgba(168, 85, 247, 0.45);
-            color: #d8b4fe;
+        .btn-magenta {
+            background-color: rgba(232, 121, 249, 0.14);
+            border: 1px solid rgba(232, 121, 249, 0.42);
+            color: var(--magenta);
         }
 
         .btn-surface {
@@ -207,14 +220,15 @@
         .btn-surface:hover:not(:disabled) { border-color: var(--border-hi); }
 
         .btn-green {
-            background-color: var(--green);
-            color: #052e16;
+            background: linear-gradient(135deg, #4ADE80, var(--green));
+            color: #052E16;
+            box-shadow: 0 3px 12px rgba(34, 197, 94, 0.25);
         }
 
         .btn-danger {
             background-color: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.42);
-            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #FCA5A5;
         }
 
         .btn-icon {
@@ -237,11 +251,20 @@
             background: var(--green);
         }
 
+        .row { display: flex; align-items: center; gap: 6px; }
+        .col { display: flex; flex-direction: column; gap: 10px; }
+        .flex-1 { flex: 1; min-width: 0; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+        .xs { font-size: 11px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
         /* ==================== STUDIO LAYOUT ==================== */
         .studio-main {
             max-width: 1220px;
             margin: 0 auto;
-            padding: 10px 10px 88px;
+            padding: 10px 10px 92px;
             display: grid;
             grid-template-columns: 1fr;
             gap: 12px;
@@ -250,7 +273,7 @@
         @media (min-width: 960px) {
             .studio-main {
                 grid-template-columns: 420px 1fr;
-                padding: 16px 16px 30px;
+                padding: 16px 16px 32px;
                 gap: 18px;
                 align-items: start;
             }
@@ -258,7 +281,7 @@
         }
 
         .card {
-            background-color: var(--bg-surface);
+            background-color: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--r-lg);
             padding: 12px;
@@ -304,8 +327,8 @@
         }
 
         .badge-gold { background: rgba(245, 183, 0, 0.14); border-color: rgba(245, 183, 0, 0.42); color: var(--gold); }
-        .badge-cyan { background: rgba(0, 210, 255, 0.14); border-color: rgba(0, 210, 255, 0.4); color: var(--cyan); }
-        .badge-green { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.4); color: #4ade80; }
+        .badge-cyan { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.42); color: var(--cyan); }
+        .badge-green { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.42); color: #4ADE80; }
 
         /* ==================== VIDEO PREVIEW STAGE ==================== */
         .stage-meta {
@@ -320,8 +343,8 @@
             position: relative;
             width: 100%;
             height: min(44vh, 460px);
-            min-height: 230px;
-            background-color: #05070d;
+            min-height: 235px;
+            background-color: #05070D;
             border: 1px solid var(--border);
             border-radius: var(--r-md);
             display: flex;
@@ -357,7 +380,7 @@
         .empty-stage {
             position: absolute;
             inset: 0;
-            background-color: #0d1220;
+            background-color: #0D111D;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -381,8 +404,8 @@
         }
 
         .empty-stage h2 { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
-        .empty-stage p { margin: 0 0 14px; font-size: 11px; color: var(--text-2); max-width: 250px; }
-        .empty-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 230px; }
+        .empty-stage p { margin: 0 0 14px; font-size: 11px; color: var(--text-2); max-width: 255px; }
+        .empty-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 235px; }
 
         .transport-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
         .scrubber-row { display: flex; align-items: center; gap: 8px; }
@@ -390,11 +413,6 @@
         .tc-cur { color: var(--gold); text-align: right; }
         .tc-tot { color: var(--text-2); }
         .controls-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-        .row { display: flex; align-items: center; gap: 6px; }
-        .col { display: flex; flex-direction: column; gap: 10px; }
-        .flex-1 { flex: 1; min-width: 0; }
-        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-        .xs { font-size: 11px; }
 
         /* Inputs */
         input[type="range"] {
@@ -414,13 +432,13 @@
             height: 18px;
             border-radius: 50%;
             background: var(--gold);
-            border: 2px solid #ffffff;
+            border: 2px solid #FFFFFF;
             cursor: pointer;
         }
 
         .field-input, .field-textarea, .field-select {
             width: 100%;
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: var(--r-md);
             padding: 10px 12px;
@@ -430,7 +448,8 @@
         }
 
         .field-input:focus, .field-textarea:focus, .field-select:focus { border-color: var(--gold); }
-        .field-textarea { resize: vertical; min-height: 76px; }
+        .field-textarea { resize: vertical; min-height: 78px; }
+
         .field-label {
             display: flex;
             align-items: center;
@@ -449,7 +468,7 @@
                 display: grid;
                 grid-template-columns: repeat(5, 1fr);
                 gap: 6px;
-                background-color: var(--bg-surface);
+                background-color: var(--bg-card);
                 border: 1px solid var(--border);
                 border-radius: var(--r-lg);
                 padding: 6px;
@@ -464,7 +483,7 @@
             left: 0;
             right: 0;
             z-index: 45;
-            background-color: var(--bg-surface);
+            background-color: var(--bg-card);
             border-top: 1px solid var(--border);
             padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
         }
@@ -496,7 +515,7 @@
 
         .tab-btn.active {
             background-color: var(--gold);
-            color: #0b0f19;
+            color: #0B0E17;
         }
 
         /* ==================== AUTO AI & MODEL DISCOVERY ==================== */
@@ -507,7 +526,7 @@
             gap: 8px;
             padding: 10px 12px;
             border-radius: var(--r-md);
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid var(--border);
         }
 
@@ -518,7 +537,7 @@
             margin-top: 10px;
             padding: 12px;
             border-radius: var(--r-md);
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid rgba(245, 183, 0, 0.4);
             display: flex;
             flex-direction: column;
@@ -529,7 +548,7 @@
             margin-top: 10px;
             padding: 10px 12px;
             border-radius: var(--r-md);
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
@@ -537,16 +556,17 @@
         }
 
         .status-note {
-            padding: 8px 10px;
+            padding: 9px 11px;
             border-radius: var(--r-sm);
             font-size: 11.5px;
             line-height: 1.45;
             word-break: break-word;
         }
 
-        .status-note.ok { background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); color: #bbf7d0; }
-        .status-note.err { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
-        .status-note.info { background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.35); color: #bae6fd; }
+        .status-note.ok { background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.42); color: #BBF7D0; }
+        .status-note.err { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.45); color: #FECACA; }
+        .status-note.info { background: rgba(34, 211, 238, 0.10); border: 1px solid rgba(34, 211, 238, 0.36); color: #BAE6FD; }
+        .status-note.warn { background: rgba(245, 183, 0, 0.12); border: 1px solid rgba(245, 183, 0, 0.42); color: #FEF08A; }
 
         .api-link { color: var(--cyan); font-weight: 700; text-decoration: underline; }
 
@@ -555,7 +575,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 6px;
             padding: 4px;
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: var(--r-md);
             margin-bottom: 10px;
@@ -570,7 +590,7 @@
             justify-content: space-between;
             gap: 10px;
             padding: 10px 12px;
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px dashed var(--border-hi);
             border-radius: var(--r-md);
             margin-bottom: 10px;
@@ -579,7 +599,7 @@
         .progress-panel {
             padding: 12px;
             border-radius: var(--r-md);
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid rgba(245, 183, 0, 0.45);
         }
 
@@ -597,7 +617,7 @@
             width: 0%;
             background: linear-gradient(90deg, var(--gold), var(--cyan));
             border-radius: 99px;
-            transition: width 0.25s ease;
+            transition: width 0.2s ease;
         }
 
         .error-box {
@@ -605,7 +625,7 @@
             border-radius: var(--r-md);
             background-color: rgba(239, 68, 68, 0.12);
             border: 1px solid rgba(239, 68, 68, 0.45);
-            color: #fecaca;
+            color: #FECACA;
             font-size: 12px;
             line-height: 1.5;
             white-space: pre-wrap;
@@ -616,8 +636,8 @@
         .tap-stage {
             padding: 12px;
             border-radius: var(--r-md);
-            background-color: var(--bg-base);
-            border: 1px solid rgba(0, 210, 255, 0.35);
+            background-color: var(--bg-input);
+            border: 1px solid rgba(34, 211, 238, 0.38);
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -632,16 +652,16 @@
 
         .tap-big-btn {
             width: 100%;
-            min-height: 62px;
+            min-height: 64px;
             border-radius: var(--r-md);
-            background: linear-gradient(135deg, var(--cyan), #2563eb);
+            background: linear-gradient(135deg, var(--cyan), #2563EB);
             color: #031525;
             font-size: 15px;
             font-weight: 900;
-            box-shadow: 0 4px 16px rgba(0, 210, 255, 0.25);
+            box-shadow: 0 4px 16px rgba(34, 211, 238, 0.25);
         }
 
-        /* ==================== EDIT & STICKERS LISTS ==================== */
+        /* ==================== LISTS, EDIT & STICKERS ==================== */
         .scroll-list {
             display: flex;
             flex-direction: column;
@@ -652,7 +672,7 @@
         }
 
         .item-card {
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: var(--r-md);
             padding: 10px;
@@ -663,17 +683,14 @@
 
         .item-card.active-item {
             border-color: var(--gold);
-            background-color: #161b2c;
+            background-color: #171D2F;
         }
-
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
         .nudge-box {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background-color: var(--bg-surface);
+            background-color: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--r-sm);
             padding: 4px 6px;
@@ -696,7 +713,7 @@
         .preset-card {
             padding: 10px;
             border-radius: var(--r-md);
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1.5px solid var(--border);
             text-align: left;
             display: flex;
@@ -704,31 +721,30 @@
             gap: 4px;
         }
 
-        .preset-card.active { border-color: var(--gold); background-color: #191f33; }
+        .preset-card.active { border-color: var(--gold); background-color: #1A2135; }
         .preset-sample { font-size: 14px; font-weight: 800; line-height: 1.25; }
 
         .pill-grid-5 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
         @media (min-width: 520px) { .pill-grid-5 { grid-template-columns: repeat(5, 1fr); } }
-        .pill-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
         .pill-btn {
             min-height: 36px;
             padding: 4px 6px;
             border-radius: 9px;
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid var(--border);
             font-size: 11px;
             font-weight: 700;
             color: var(--text-2);
         }
 
-        .pill-btn.active { background-color: var(--gold); border-color: var(--gold); color: #0b0f19; }
+        .pill-btn.active { background-color: var(--gold); border-color: var(--gold); color: #0B0E17; }
 
         .color-box {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: var(--r-md);
             padding: 7px 10px;
@@ -759,7 +775,7 @@
             justify-content: space-between;
             gap: 10px;
             padding: 10px 12px;
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid var(--border);
             border-radius: var(--r-md);
             cursor: pointer;
@@ -772,7 +788,7 @@
         .emoji-btn {
             height: 44px;
             border-radius: var(--r-md);
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid var(--border);
             font-size: 21px;
             display: flex;
@@ -786,24 +802,30 @@
         .quality-card {
             padding: 10px 8px;
             border-radius: var(--r-md);
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1.5px solid var(--border);
             text-align: left;
         }
 
-        .quality-card.active { border-color: var(--gold); background-color: rgba(245, 183, 0, 0.1); }
+        .quality-card.active { border-color: var(--gold); background-color: rgba(245, 183, 0, 0.10); }
         .quality-name { font-size: 13px; font-weight: 800; }
         .quality-card.active .quality-name { color: var(--gold); }
         .quality-sub { font-size: 10px; color: var(--text-2); margin-top: 2px; }
 
         .export-ready {
-            padding: 12px;
+            padding: 14px;
             border-radius: var(--r-md);
-            background-color: rgba(34, 197, 94, 0.12);
-            border: 1px solid rgba(34, 197, 94, 0.45);
+            background-color: rgba(34, 197, 94, 0.10);
+            border: 1.5px solid rgba(34, 197, 94, 0.5);
             display: flex;
             flex-direction: column;
             gap: 10px;
+        }
+
+        .export-ready-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         /* ==================== MODAL, CONFIRM & TOAST ==================== */
@@ -811,7 +833,7 @@
             position: fixed;
             inset: 0;
             z-index: 80;
-            background-color: rgba(5, 8, 16, 0.88);
+            background-color: rgba(5, 8, 16, 0.90);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -823,7 +845,7 @@
             max-width: 440px;
             max-height: 90vh;
             overflow-y: auto;
-            background-color: var(--bg-surface);
+            background-color: var(--bg-card);
             border: 1px solid var(--border-hi);
             border-radius: var(--r-lg);
             padding: 16px;
@@ -857,19 +879,20 @@
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
         }
 
-        .toast-item.success { border-color: var(--green); background-color: #0e2419; color: #bbf7d0; }
-        .toast-item.error { border-color: var(--red); background-color: #2b1114; color: #fecaca; }
-        .toast-item.warning { border-color: var(--gold); background-color: #28200d; color: #fef08a; }
+        .toast-item.success { border-color: var(--green); background-color: #0E2419; color: #BBF7D0; }
+        .toast-item.error { border-color: var(--red); background-color: #2B1114; color: #FECACA; }
+        .toast-item.warning { border-color: var(--gold); background-color: #28200D; color: #FEF08A; }
 
         .tip-box {
             padding: 11px 12px;
             border-radius: var(--r-md);
-            background-color: var(--bg-base);
+            background-color: var(--bg-input);
             border: 1px solid var(--border);
             font-size: 11.5px;
             color: var(--text-2);
             line-height: 1.55;
         }
+
         .tip-box strong { color: var(--text-1); }
 
         .confirm-bar {
@@ -890,11 +913,13 @@
     <!-- Toast Notifications -->
     <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-    <!-- Hidden Native File Inputs & Source Video -->
+    <!-- Hidden File Inputs -->
     <input type="file" id="videoInput" accept="video/*" class="hidden">
     <input type="file" id="fontInput" accept=".ttf,.otf,.woff,.woff2" class="hidden">
     <input type="file" id="stickerInput" accept="image/png,image/webp,image/gif,image/svg+xml" class="hidden">
-    <video id="sourceVideo" playsinline webkit-playsinline preload="auto" crossorigin="anonymous" class="hidden"></video>
+
+    <!-- SINGLE Reusable Video Element (Always attached in DOM for reliable Android hardware decoding during Preview & Export) -->
+    <video id="previewVideo" playsinline webkit-playsinline preload="auto" class="attached-video-decoder"></video>
 
     <!-- ==================== HEADER ==================== -->
     <header class="app-header">
@@ -903,9 +928,9 @@
                 <div class="brand-badge" aria-hidden="true">K<sup>+</sup></div>
                 <div style="min-width:0">
                     <h1 class="brand-title">
-                        <span class="c-gold">KOKI</span>&nbsp;<span class="c-cyan">sub</span>&nbsp;<span class="c-purple">AI✨️</span>
+                        <span class="c-gold">KOKI</span>&nbsp;<span class="c-cyan">sub</span>&nbsp;<span class="c-magenta">AI✨️</span>
                     </h1>
-                    <p class="brand-sub">Zero-Freeze Sinhala + English Studio</p>
+                    <p class="brand-sub">Zero-Freeze Sinhala + English</p>
                 </div>
             </div>
 
@@ -926,7 +951,7 @@
     <!-- ==================== MAIN STUDIO ==================== -->
     <main class="studio-main">
 
-        <!-- PREVIEW STAGE COLUMN -->
+        <!-- TOP / LEFT PREVIEW STAGE -->
         <section class="stage-col">
             <div class="card">
                 <div class="stage-meta">
@@ -946,7 +971,7 @@
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
                         </div>
                         <h2>Video එක Import කරන්න</h2>
-                        <p>සිංහල + English Auto-Subtitles, Viral Styles, Stickers &amp; 4K Export — zero freeze.</p>
+                        <p>සිංහල + English Auto-Subtitles, Viral Styles, Stickers &amp; Android-Safe Export.</p>
                         <div class="empty-actions">
                             <button id="emptyImportBtn" class="btn btn-gold">Import Video (MP4/MOV)</button>
                             <button id="emptyDemoBtn" class="btn btn-surface">✨ Try Animated Demo</button>
@@ -954,11 +979,11 @@
                     </div>
                 </div>
 
-                <!-- Transport & Timeline Scrubber -->
+                <!-- Playback Scrubber & Transport -->
                 <div class="transport-wrap">
                     <div class="scrubber-row">
                         <span id="curTimeTxt" class="timecode tc-cur">00:00.0</span>
-                        <input type="range" id="scrubber" min="0" max="10" step="0.02" value="0" aria-label="Video Timeline">
+                        <input type="range" id="scrubber" min="0" max="12" step="0.02" value="0" aria-label="Video Timeline">
                         <span id="totTimeTxt" class="timecode tc-tot">00:00.0</span>
                     </div>
 
@@ -972,8 +997,11 @@
                             <button id="fwdBtn" class="btn btn-surface btn-icon" title="+2 seconds">+2s</button>
                         </div>
                         <div class="row">
-                            <button id="muteBtn" class="btn btn-surface btn-icon" title="Mute / Unmute">🔊</button>
-                            <button id="centerBtn" class="btn btn-surface" title="Center Subtitles">Center</button>
+                            <button id="muteBtn" class="btn btn-surface btn-icon" title="Mute / Unmute" aria-label="Mute Toggle">
+                                <svg id="volOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                                <svg id="volOffIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                            </button>
+                            <button id="centerBtn" class="btn btn-surface" title="Center Text">Center Text</button>
                         </div>
                     </div>
                 </div>
@@ -982,19 +1010,34 @@
 
         <!-- 5-TAB CONTROL DECK -->
         <section class="deck-col">
-            <!-- Desktop Top Tabs -->
+            <!-- Desktop Navigation -->
             <nav class="desktop-tabs" aria-label="Studio Tabs">
-                <button class="tab-btn active" data-tab="auto-ai">✨ Auto AI</button>
-                <button class="tab-btn" data-tab="edit">✏️ Edit</button>
-                <button class="tab-btn" data-tab="styles">🎨 Styles</button>
-                <button class="tab-btn" data-tab="stickers">🔥 Stickers</button>
-                <button class="tab-btn" data-tab="export">🚀 Export</button>
+                <button class="tab-btn active" data-tab="auto-ai">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+                    <span>Auto AI</span>
+                </button>
+                <button class="tab-btn" data-tab="edit">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <span>Edit</span>
+                </button>
+                <button class="tab-btn" data-tab="styles">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.1-.7-.4-1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5-4.5-8.9-10-8.9z"/></svg>
+                    <span>Styles</span>
+                </button>
+                <button class="tab-btn" data-tab="stickers">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                    <span>Stickers</span>
+                </button>
+                <button class="tab-btn" data-tab="export">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Export</span>
+                </button>
             </nav>
 
-            <!-- ==================== TAB 1: AUTO AI + TAP-TO-SYNC ==================== -->
+            <!-- ==================== TAB 1: AUTO AI & TAP-TO-SYNC ==================== -->
             <div id="tab-auto-ai" class="tab-panel">
 
-                <!-- API Key & Live Dynamic Model Discovery Card -->
+                <!-- Gemini API Key & Live Active Model Discovery -->
                 <div class="card">
                     <div id="apiStatusBar" class="api-bar warn">
                         <div class="flex-1">
@@ -1019,7 +1062,7 @@
                         </div>
                     </div>
 
-                    <!-- Live Dynamic Model Selector -->
+                    <!-- Live Dynamic Model Discovery -->
                     <div class="model-box">
                         <label class="field-label" for="modelSelect" style="margin-bottom:0">
                             <span>🤖 Active AI Model (Live Discovery)</span>
@@ -1035,14 +1078,14 @@
                     </div>
                 </div>
 
-                <!-- Mode Switch + Auto AI / Offline Tap-to-Sync -->
+                <!-- Auto AI / Tap-to-Sync Main Card -->
                 <div class="card">
                     <div class="seg-switch">
                         <button id="modeAiBtn" class="seg-btn active">✨ Auto AI (Gemini)</button>
                         <button id="modeTapBtn" class="seg-btn">⚡ Tap-to-Sync (Offline)</button>
                     </div>
 
-                    <!-- Video File Card -->
+                    <!-- Video File Info Card -->
                     <div class="upload-card">
                         <div class="flex-1">
                             <div id="fileNameTxt" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">No video loaded</div>
@@ -1051,11 +1094,11 @@
                         <button id="cardImportBtn" class="btn btn-surface">Import Video</button>
                     </div>
 
-                    <!-- AUTO AI MODE -->
+                    <!-- Sub-Mode A: Auto AI -->
                     <div id="subModeAi" class="col">
                         <div>
                             <label class="field-label" for="refScriptInput">
-                                <span>Reference Script (Optional — 100% සිංහල Spelling සඳහා)</span>
+                                <span>Reference Script (Optional — 100% නිවැරදි සිංහල Spelling සඳහා)</span>
                             </label>
                             <textarea id="refScriptInput" class="field-textarea" placeholder="ඔයා ගාව සිංහල/English script එක තියෙනවා නම් මෙතන paste කරන්න. AI එකෙන් ඒ අකුරු ටිකම හරියටම voice timing වලට align කරලා දෙනවා."></textarea>
                         </div>
@@ -1071,7 +1114,6 @@
 
                         <button id="generateAiBtn" class="btn btn-gold btn-lg">✨ Auto-Generate Subtitles</button>
 
-                        <!-- Step Progress Bar -->
                         <div id="aiProgressBox" class="progress-panel hidden">
                             <div class="row" style="justify-content:space-between">
                                 <span id="aiStepLabel" class="xs c-gold" style="font-weight:800">1/3 Audio වෙන් කරමින්...</span>
@@ -1082,14 +1124,13 @@
                             </div>
                         </div>
 
-                        <!-- Clear Sinhala Status / Error Summary -->
                         <div id="aiErrorBox" class="error-box hidden"></div>
                     </div>
 
-                    <!-- TAP-TO-SYNC OFFLINE MODE -->
+                    <!-- Sub-Mode B: Offline Tap-to-Sync -->
                     <div id="subModeTap" class="col hidden">
                         <div class="tip-box">
-                            <strong>⚡ 100% Offline Tap-to-Sync:</strong> Internet හෝ API නැතුවම තත්පර ගාණෙන් timing හදන්න. Script එක paste කරලා <strong>Prepare Lines</strong> ඔබන්න — ඊළඟට video එක play වෙද්දී ඊළඟ පේළිය කියන තැනදි <strong>TAP FOR NEXT LINE</strong> ඔබන්න.
+                            <strong>⚡ 100% Offline Tap-to-Sync:</strong> Data හෝ API නැතුවම තත්පර ගාණෙන් timing හදන්න. Script එක paste කරලා <strong>Start &amp; Play</strong> ඔබන්න — ඊළඟ පේළිය කියන තැනදි <strong>TAP FOR NEXT LINE</strong> ඔබන්න.
                         </div>
                         <div>
                             <label class="field-label" for="tapScriptInput">
@@ -1104,7 +1145,7 @@
                             <textarea id="tapScriptInput" class="field-textarea" placeholder="උඹව යට කරන්න දාපු පස් ගොඩම උඩට නගින පඩිපෙළ කරගනින්! Never Give Up!"></textarea>
                         </div>
 
-                        <button id="prepareTapBtn" class="btn btn-cyan btn-lg">Prepare Lines &amp; Play</button>
+                        <button id="prepareTapBtn" class="btn btn-cyan btn-lg">▶ Start Tap-to-Sync &amp; Play</button>
 
                         <div id="tapActiveBox" class="tap-stage hidden">
                             <div class="row" style="justify-content:space-between">
@@ -1130,28 +1171,30 @@
                     <div class="card-header" style="margin-bottom:0">
                         <div>
                             <h2 class="card-title">✏️ Edit Subtitles <span id="cueCountBadge" class="badge badge-gold">0</span></h2>
-                            <p class="card-sub">Global offset හෝ පේළියෙන් පේළිය timing/spelling හදන්න.</p>
+                            <p class="card-sub">වචන වෙනස් කරන්න, timing සියුම්ව හදන්න, tap කරලා එතනට යන්න.</p>
                         </div>
                         <div class="row">
                             <button id="addCueBtn" class="btn btn-gold btn-sm">+ Add Line</button>
-                            <button id="clearCuesBtn" class="btn btn-danger btn-sm">Clear</button>
+                            <button id="clearCuesBtn" class="btn btn-danger btn-sm">Clear All</button>
                         </div>
                     </div>
 
-                    <!-- Global Timing Offset Controls -->
-                    <div class="row" style="justify-content:space-between;background:var(--bg-base);border:1px solid var(--border);border-radius:var(--r-md);padding:8px 10px">
-                        <span class="xs c-muted" style="font-weight:700">Global Timing Offset (All Lines):</span>
-                        <div class="row">
-                            <button id="offsetMinusBtn" class="btn btn-surface btn-sm">-0.2s</button>
-                            <button id="offsetPlusBtn" class="btn btn-surface btn-sm">+0.2s</button>
+                    <!-- Global Timing Shift Controls -->
+                    <div class="col" style="gap:6px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--r-md);padding:9px 10px">
+                        <span class="xs c-muted" style="font-weight:700">Global Timing Shift (සියලුම පේළි එකපාර Shift කරන්න):</span>
+                        <div class="grid-4">
+                            <button class="btn btn-surface btn-sm global-offset-btn" data-offset="-0.5">-0.5s</button>
+                            <button class="btn btn-surface btn-sm global-offset-btn" data-offset="-0.2">-0.2s</button>
+                            <button class="btn btn-surface btn-sm global-offset-btn" data-offset="0.2">+0.2s</button>
+                            <button class="btn btn-surface btn-sm global-offset-btn" data-offset="0.5">+0.5s</button>
                         </div>
                     </div>
 
                     <div id="clearConfirmBar" class="confirm-bar hidden">
                         <span>සියලුම subtitle lines ඉවත් කරන්නද?</span>
                         <div class="row">
-                            <button id="confirmClearYes" class="btn btn-danger btn-sm">Yes</button>
-                            <button id="confirmClearNo" class="btn btn-surface btn-sm">No</button>
+                            <button id="confirmClearYes" class="btn btn-danger btn-sm">Yes, Clear</button>
+                            <button id="confirmClearNo" class="btn btn-surface btn-sm">Cancel</button>
                         </div>
                     </div>
 
@@ -1159,31 +1202,31 @@
                 </div>
             </div>
 
-            <!-- ==================== TAB 3: VIRAL STYLES & FONTS ==================== -->
+            <!-- ==================== TAB 3: STYLES & FONTS ==================== -->
             <div id="tab-styles" class="tab-panel hidden">
                 <div class="card">
                     <div class="card-header">
-                        <h2 class="card-title">🔥 5 One-Click Viral Presets</h2>
+                        <h2 class="card-title">🔥 5 Viral Presets</h2>
                     </div>
                     <div class="preset-grid">
                         <button class="preset-card active" data-preset="viral-pop">
-                            <div class="preset-sample" style="color:#fff;text-shadow:2px 2px 0 #000">ජීවිතේ <span style="color:#f5b700">දිනන්න</span></div>
+                            <div class="preset-sample" style="color:#FFF;text-shadow:2px 2px 0 #000">ජීවිතේ <span style="color:#F5B700">දිනන්න</span></div>
                             <div class="xs c-gold" style="font-weight:800">Viral Pop</div>
                         </button>
                         <button class="preset-card" data-preset="motivational-gold">
-                            <div class="preset-sample" style="color:#ffd13b;text-shadow:0 2px 8px #000">ශක්තිය හදාගන්න</div>
+                            <div class="preset-sample" style="color:#FFD23F;text-shadow:0 2px 8px #000">ශක්තිය හදාගන්න</div>
                             <div class="xs" style="font-weight:800">Motivational Gold</div>
                         </button>
                         <button class="preset-card" data-preset="neon-glow">
-                            <div class="preset-sample" style="color:#00d2ff;text-shadow:0 0 9px #a855f7">Never Give Up</div>
+                            <div class="preset-sample" style="color:#22D3EE;text-shadow:0 0 9px #E879F9">Never Give Up</div>
                             <div class="xs" style="font-weight:800">Neon Glow</div>
                         </button>
                         <button class="preset-card" data-preset="highlight-pill">
-                            <div class="preset-sample"><span style="color:#fff">අද</span> <span style="background:#f5b700;color:#0b0f19;padding:1px 6px;border-radius:5px">නැගිටින්න</span></div>
+                            <div class="preset-sample"><span style="color:#FFF">අද</span> <span style="background:#F5B700;color:#0B0E17;padding:1px 6px;border-radius:5px">නැගිටින්න</span></div>
                             <div class="xs" style="font-weight:800">Highlight Pill</div>
                         </button>
                         <button class="preset-card" data-preset="clean-minimal">
-                            <div class="preset-sample" style="color:#f8fafc;text-shadow:0 2px 4px #000">සාර්ථකත්වය</div>
+                            <div class="preset-sample" style="color:#F8FAFC;text-shadow:0 2px 4px #000">සාර්ථකත්වය</div>
                             <div class="xs" style="font-weight:800">Clean Minimal</div>
                         </button>
                     </div>
@@ -1191,39 +1234,36 @@
 
                 <div class="card col">
                     <div>
-                        <div class="field-label"><span>Animation Mode</span></div>
+                        <div class="field-label"><span>Animation Style</span></div>
                         <div class="pill-grid-5">
                             <button class="pill-btn anim-btn active" data-anim="pop">Pop</button>
-                            <button class="pill-btn anim-btn" data-anim="karaoke">Karaoke</button>
+                            <button class="pill-btn anim-btn" data-anim="slide">Slide Up</button>
                             <button class="pill-btn anim-btn" data-anim="fade">Fade</button>
-                            <button class="pill-btn anim-btn" data-anim="slide-up">Slide Up</button>
+                            <button class="pill-btn anim-btn" data-anim="bounce">Bounce</button>
                             <button class="pill-btn anim-btn" data-anim="none">None</button>
                         </div>
                     </div>
 
+                    <label class="toggle-row">
+                        <div>
+                            <div style="font-size:12px;font-weight:700">Karaoke Active-Word Highlight</div>
+                            <div class="xs c-muted">කියන වචනේ වෙනම පාටින් pop වෙලා highlight වෙන්න</div>
+                        </div>
+                        <input type="checkbox" id="karaokeToggle" checked>
+                    </label>
+
                     <div>
                         <label class="field-label" for="fontSelect">
                             <span>Sinhala / English Font</span>
-                            <button id="uploadFontBtn" class="c-gold" style="font-size:11px;font-weight:800">+ Upload Custom Font (.TTF/.OTF)</button>
+                            <button id="uploadFontBtn" class="c-gold" style="font-size:11px;font-weight:800">+ Upload .TTF/.OTF Font</button>
                         </label>
                         <select id="fontSelect" class="field-select"></select>
                     </div>
 
                     <div class="grid-2">
                         <div>
-                            <div class="field-label"><span>Font Size</span><span id="fontSizeVal" class="mono c-gold">72px</span></div>
-                            <input type="range" id="fontSizeSlider" min="36" max="130" value="72">
-                        </div>
-                        <div>
-                            <div class="field-label"><span>Outline Width</span><span id="strokeVal" class="mono c-gold">10px</span></div>
-                            <input type="range" id="strokeSlider" min="0" max="22" value="10">
-                        </div>
-                    </div>
-
-                    <div class="grid-2">
-                        <div>
-                            <div class="field-label"><span>Shadow Blur</span><span id="shadowVal" class="mono c-gold">12px</span></div>
-                            <input type="range" id="shadowSlider" min="0" max="32" value="12">
+                            <div class="field-label"><span>Font Size</span><span id="fontSizeVal" class="mono c-gold">74px</span></div>
+                            <input type="range" id="fontSizeSlider" min="34" max="135" value="74">
                         </div>
                         <div>
                             <div class="field-label"><span>Vertical Position</span><span id="posYVal" class="mono c-gold">76%</span></div>
@@ -1232,23 +1272,51 @@
                     </div>
 
                     <div class="grid-2">
+                        <div>
+                            <div class="field-label"><span>Outline Width</span><span id="strokeVal" class="mono c-gold">11px</span></div>
+                            <input type="range" id="strokeSlider" min="0" max="24" value="11">
+                        </div>
+                        <div>
+                            <div class="field-label"><span>Shadow Blur</span><span id="shadowVal" class="mono c-gold">12px</span></div>
+                            <input type="range" id="shadowSlider" min="0" max="34" value="12">
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
                         <label class="color-box">
-                            <span>Text Color</span>
+                            <span class="xs">Text</span>
                             <input type="color" id="textColorInput" value="#ffffff">
                         </label>
                         <label class="color-box">
-                            <span>Active / Highlight</span>
+                            <span class="xs">Highlight</span>
                             <input type="color" id="highlightColorInput" value="#f5b700">
+                        </label>
+                        <label class="color-box">
+                            <span class="xs">Outline</span>
+                            <input type="color" id="strokeColorInput" value="#000000">
                         </label>
                     </div>
 
-                    <label class="toggle-row">
-                        <div>
-                            <div style="font-size:12px;font-weight:700">Text Box Background</div>
-                            <div class="xs c-muted">Subtitle පිටුපසින් dark rounded box එකක් දාන්න</div>
+                    <!-- Background Pill Box Toggle + Color + Opacity -->
+                    <div class="col" style="gap:8px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--r-md);padding:10px">
+                        <label class="row" style="justify-content:space-between;cursor:pointer">
+                            <div>
+                                <div style="font-size:12px;font-weight:700">Background Pill Box</div>
+                                <div class="xs c-muted">Subtitles පිටුපසින් rounded pill box එකක් දාන්න</div>
+                            </div>
+                            <input type="checkbox" id="boxBgToggle" style="width:18px;height:18px;accent-color:var(--gold)">
+                        </label>
+                        <div id="boxBgControls" class="grid-2 hidden">
+                            <label class="color-box" style="background:var(--bg-card)">
+                                <span class="xs">Box Color</span>
+                                <input type="color" id="boxBgColorInput" value="#0b0e17">
+                            </label>
+                            <div style="display:flex;flex-direction:column;justify-content:center">
+                                <div class="field-label"><span>Opacity</span><span id="boxBgOpacityVal" class="mono c-gold">78%</span></div>
+                                <input type="range" id="boxBgOpacitySlider" min="15" max="100" value="78">
+                            </div>
                         </div>
-                        <input type="checkbox" id="boxBgToggle">
-                    </label>
+                    </div>
                 </div>
             </div>
 
@@ -1258,7 +1326,7 @@
                     <div class="card-header" style="margin-bottom:0">
                         <div>
                             <h2 class="card-title">🔥 Stickers &amp; Overlays</h2>
-                            <p class="card-sub">Tap to add, then drag directly on preview video.</p>
+                            <p class="card-sub">Tap කරලා එකතු කරලා video එක උඩ drag කරන්න.</p>
                         </div>
                         <button id="uploadStickerBtn" class="btn btn-gold btn-sm">+ PNG/WebP Sticker</button>
                     </div>
@@ -1269,17 +1337,17 @@
                     <div class="card-header">
                         <h3 class="card-title">Active Stickers <span id="stickerCountBadge" class="badge badge-gold">0</span></h3>
                     </div>
-                    <div id="stickerList" class="scroll-list" style="max-height:360px"></div>
+                    <div id="stickerList" class="scroll-list" style="max-height:380px"></div>
                 </div>
             </div>
 
-            <!-- ==================== TAB 5: EXPORT (4K / 1080p / GREEN SCREEN / SRT) ==================== -->
+            <!-- ==================== TAB 5: EXPORT (ANDROID-SAFE SINGLE-DECODER ENGINE) ==================== -->
             <div id="tab-export" class="tab-panel hidden">
                 <div class="card col">
                     <div class="card-header" style="margin-bottom:0">
                         <div>
                             <h2 class="card-title">🚀 Export Video</h2>
-                            <p class="card-sub">Original audio + crisp Sinhala subtitles &amp; stickers.</p>
+                            <p class="card-sub">Single-Decoder Engine — Android Chrome crash නොවී smooth export.</p>
                         </div>
                         <span id="exportMimeBadge" class="badge badge-green">MP4 / WebM</span>
                     </div>
@@ -1299,11 +1367,11 @@
                         </button>
                     </div>
 
-                    <div id="exportTargetInfo" class="xs mono c-muted">Target: 1080 × 1920 • 30 FPS</div>
+                    <div id="exportTargetInfo" class="xs mono c-muted">Target: 1080 × 1920 • 30 FPS • 14 Mbps</div>
 
                     <label class="toggle-row">
                         <div>
-                            <div style="font-size:12px;font-weight:700;color:#4ade80">Green Screen Overlay (#00FF00)</div>
+                            <div style="font-size:12px;font-weight:700;color:#4ADE80">Green Screen Overlay (#00FF00)</div>
                             <div class="xs c-muted">Video එක හංගලා subtitles &amp; stickers විතරක් Chroma Green මත export කරන්න</div>
                         </div>
                         <input type="checkbox" id="greenScreenToggle">
@@ -1314,7 +1382,7 @@
                         <button id="downloadSrtBtn" class="btn btn-surface" style="min-height:46px;padding:0 14px">📄 Download .SRT</button>
                     </div>
 
-                    <!-- Export Progress -->
+                    <!-- Live Export Progress Panel -->
                     <div id="exportProgressBox" class="progress-panel hidden">
                         <div class="row" style="justify-content:space-between">
                             <span id="exportStatusTxt" class="xs c-gold" style="font-weight:800">Rendering...</span>
@@ -1324,18 +1392,28 @@
                             <div id="exportProgressFill" class="progress-fill"></div>
                         </div>
                         <div class="row" style="justify-content:space-between;margin-top:8px">
-                            <span class="xs c-muted">Screen එක off කරන්න එපා.</span>
-                            <button id="cancelExportBtn" class="btn btn-danger btn-sm">Cancel</button>
+                            <span id="exportTimeTxt" class="xs mono c-muted">00:00.0 / 00:00.0</span>
+                            <button id="cancelExportBtn" class="btn btn-danger btn-sm">Cancel Export</button>
                         </div>
                     </div>
 
-                    <!-- Export Complete Fallback Download Link -->
+                    <!-- Export Notice / Fallback Status -->
+                    <div id="exportNoteBox" class="status-note warn hidden"></div>
+
+                    <!-- Persistent Post-Export Result Card (Save + Share) -->
                     <div id="exportReadyBox" class="export-ready hidden">
-                        <div>
-                            <div class="c-green" style="font-size:13px;font-weight:800">✅ Video Export සාර්ථකයි!</div>
-                            <div id="exportReadyMeta" class="xs c-muted" style="margin-top:2px">Ready to save</div>
+                        <div class="row" style="justify-content:space-between">
+                            <div class="c-green" style="font-size:14px;font-weight:900">✅ Export සාර්ථකයි!</div>
+                            <span id="exportReadyExtBadge" class="badge badge-green mono">.MP4</span>
                         </div>
-                        <a id="downloadExportLink" download="KOKIsub_AI_1080p.mp4" class="btn btn-green btn-lg" style="text-decoration:none">⬇️ Save Exported Video</a>
+                        <div class="export-ready-stats">
+                            <span id="exportReadyRes" class="badge mono">1080×1920</span>
+                            <span id="exportReadySize" class="badge badge-gold mono">0.00 MB</span>
+                            <span id="exportReadyCodec" class="badge">MP4</span>
+                        </div>
+                        <div class="xs c-muted">Auto-download වුණේ නැත්නම් පහළ <strong>Save Video to Phone</strong> ඔබලා ගැලරියට save කරගන්න.</div>
+                        <a id="downloadExportLink" download="KOKIsub_AI_1080p.mp4" class="btn btn-green btn-lg">⬇️ Save Video to Phone</a>
+                        <button id="shareExportBtn" class="btn btn-cyan btn-lg">📤 Share Video</button>
                     </div>
                 </div>
             </div>
@@ -1345,11 +1423,26 @@
     <!-- ==================== MOBILE FIXED 5-TAB BOTTOM BAR ==================== -->
     <nav class="mobile-nav" aria-label="Mobile Navigation">
         <div class="mobile-nav-grid">
-            <button class="tab-btn active" data-tab="auto-ai"><span>✨</span><span>Auto AI</span></button>
-            <button class="tab-btn" data-tab="edit"><span>✏️</span><span>Edit</span></button>
-            <button class="tab-btn" data-tab="styles"><span>🎨</span><span>Styles</span></button>
-            <button class="tab-btn" data-tab="stickers"><span>🔥</span><span>Stickers</span></button>
-            <button class="tab-btn" data-tab="export"><span>🚀</span><span>Export</span></button>
+            <button class="tab-btn active" data-tab="auto-ai">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
+                <span>Auto AI</span>
+            </button>
+            <button class="tab-btn" data-tab="edit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                <span>Edit</span>
+            </button>
+            <button class="tab-btn" data-tab="styles">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.1-.7-.4-1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5-4.5-8.9-10-8.9z"/></svg>
+                <span>Styles</span>
+            </button>
+            <button class="tab-btn" data-tab="stickers">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                <span>Stickers</span>
+            </button>
+            <button class="tab-btn" data-tab="export">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Export</span>
+            </button>
         </div>
     </nav>
 
@@ -1366,10 +1459,13 @@
                     <span>Gemini API Key (Google AI Studio)</span>
                     <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="api-link">Get Free Key ↗</a>
                 </label>
-                <input type="password" id="modalApiKeyInput" class="field-input mono" placeholder="AIzaSy...">
+                <div class="row">
+                    <input type="password" id="modalApiKeyInput" class="field-input mono flex-1" placeholder="AIzaSy...">
+                    <button id="toggleKeyVisBtn" class="btn btn-surface btn-icon" title="Show / Hide Key">👁</button>
+                </div>
                 <div class="row">
                     <button id="modalSaveKeyBtn" class="btn btn-gold flex-1">Save Key</button>
-                    <button id="modalTestKeyBtn" class="btn btn-cyan flex-1">Test &amp; Discover</button>
+                    <button id="modalTestKeyBtn" class="btn btn-cyan flex-1">Test &amp; Refresh</button>
                     <button id="modalClearKeyBtn" class="btn btn-danger">Clear</button>
                 </div>
                 <div id="modalKeyResult" class="status-note info hidden"></div>
@@ -1382,8 +1478,8 @@
                     ⬇️ Download Standalone App (index.html)
                 </button>
                 <div class="tip-box">
-                    <strong>🚀 GitHub Pages Update කිරීමට:</strong><br>
-                    මේ බොත්තමෙන් clean <strong>index.html</strong> එක download කරලා, ඔයාගේ GitHub repo එකේ (<strong>Add file → Upload files</strong>) දාලා <strong>Commit changes</strong> ඔබන්න (ඔයාගේ API Key එක මේ file එකේ save නොවන නිසා 100% ආරක්ෂිතයි). විනාඩියකින් ඔයාගේ Home Screen App එක auto update වෙයි!
+                    <strong>🚀 GitHub Pages Update කරන හැටි:</strong><br>
+                    මේ බොත්තමෙන් clean <strong>index.html</strong> එක download කරලා, ඔයාගේ GitHub repo එකේ <strong>Add file → Upload files</strong> දාලා <strong>Commit changes</strong> ඔබන්න (API Key එක මේ file එකේ save නොවන නිසා 100% ආරක්ෂිතයි).
                 </div>
             </div>
         </div>
@@ -1395,47 +1491,54 @@
             'use strict';
 
             // =================================================================
-            // 1. STORAGE KEYS & CONSTANTS
+            // 1. STORAGE KEYS, MIGRATION & CONSTANTS
             // =================================================================
-            const KEY_STORAGE = 'koki_sub_gemini_key';
+            const PRIMARY_KEY_STORAGE = 'koki_gemini_api_key';
+            const MIGRATE_KEY_NAMES = [
+                'koki_gemini_api_key',
+                'kokisub_gemini_key',
+                'gemini_api_key',
+                'kokisub_api_key',
+                'koki_sub_gemini_key',
+                'kokisub_ai_gemini_key_v2'
+            ];
             const MODEL_STORAGE = 'koki_sub_gemini_model';
-            const LEGACY_KEY_STORAGE = 'kokisub_ai_gemini_key_v2';
-            const PREVIEW_MAX_RES = 720; // Max 720p live preview cap (zero-freeze mobile engine)
+            const PREVIEW_MAX_EDGE = 720; // Capped preview backing store for zero-freeze mobile editing
 
-            // Excluded deprecated/non-audio-text models (NEVER use 2.0 or 1.5!)
+            // Strictly exclude deprecated 1.5 / 2.0 and non-audio-transcription models
             const EXCLUDED_MODEL_PATTERNS = [
                 'embedding', 'imagen', 'veo', 'tts', 'aqa', 'lyria',
                 'robotics', 'computer-use', 'image', 'gemma',
                 '1.0', '1.5', '2.0', 'nano', 'audio-dialog'
             ];
 
-            // Fallback list ONLY if live ListModels API fails
             const FALLBACK_MODELS = [
                 'gemini-2.5-flash',
+                'gemini-3-flash-preview',
                 'gemini-2.5-flash-lite',
                 'gemini-flash-latest',
                 'gemini-2.5-pro'
             ];
 
-            // Migrate legacy saved key seamlessly if user upgraded from v1
-            function loadSavedApiKey() {
-                let k = localStorage.getItem(KEY_STORAGE) || '';
-                if (!k) {
-                    const legacy = localStorage.getItem(LEGACY_KEY_STORAGE) || '';
-                    if (legacy) {
-                        localStorage.setItem(KEY_STORAGE, legacy);
-                        k = legacy;
+            function loadAndMigrateApiKey() {
+                for (let i = 0; i < MIGRATE_KEY_NAMES.length; i++) {
+                    const val = (localStorage.getItem(MIGRATE_KEY_NAMES[i]) || '').trim();
+                    if (val) {
+                        if (MIGRATE_KEY_NAMES[i] !== PRIMARY_KEY_STORAGE) {
+                            localStorage.setItem(PRIMARY_KEY_STORAGE, val);
+                        }
+                        return val;
                     }
                 }
-                return k.trim();
+                return '';
             }
 
             // =================================================================
-            // 2. PWA LIGHTWEIGHT INLINE ICON & MANIFEST
+            // 2. LIGHTWEIGHT INLINE PWA ICON & MANIFEST
             // =================================================================
             function initPwaMeta() {
                 try {
-                    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b0f19"/><rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#f5b700" stroke-width="18"/><path d="M135 120V392M135 256L300 120M210 196L335 392" stroke="#f5b700" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M402 90V176M359 133H445" stroke="#00d2ff" stroke-width="26" stroke-linecap="round"/></svg>`;
+                    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0B0E17"/><rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#F5B700" stroke-width="18"/><path d="M135 120V392M135 256L300 120M210 196L335 392" stroke="#F5B700" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M402 90V176M359 133H445" stroke="#22D3EE" stroke-width="26" stroke-linecap="round"/></svg>`;
                     const iconUrl = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
 
                     const iconEl = document.createElement('link');
@@ -1451,8 +1554,8 @@
                         start_url: '.',
                         display: 'standalone',
                         orientation: 'portrait',
-                        background_color: '#0b0f19',
-                        theme_color: '#0b0f19',
+                        background_color: '#0B0E17',
+                        theme_color: '#0B0E17',
                         icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
                     };
                     const manEl = document.createElement('link');
@@ -1461,15 +1564,15 @@
                     manEl.dataset.dynamic = '1';
                     document.head.appendChild(manEl);
                 } catch (_) {
-                    // Ignore in restricted environments
+                    // Ignore in restricted sandboxed contexts
                 }
             }
 
             // =================================================================
-            // 3. STATE & PRESETS
+            // 3. APPLICATION STATE & PRESETS
             // =================================================================
             const state = {
-                apiKey: loadSavedApiKey(),
+                apiKey: loadAndMigrateApiKey(),
                 selectedModel: localStorage.getItem(MODEL_STORAGE) || 'auto',
                 discoveredModels: [],
 
@@ -1479,31 +1582,33 @@
                 isDemo: false,
                 videoW: 1080,
                 videoH: 1920,
-                duration: 10.2,
+                duration: 12.0,
                 currentTime: 0,
                 isPlaying: false,
                 isMuted: false,
 
                 wordsPerChunk: 3,
-                subtitles: [], // [{ id, start, end, text, words: [{ word, start, end }] }]
+                subtitles: [],
 
                 style: {
                     preset: 'viral-pop',
                     fontFamily: 'Noto Sans Sinhala',
                     fontWeight: '900',
-                    fontSize: 72,
-                    strokeWidth: 10,
+                    fontSize: 74,
+                    strokeWidth: 11,
                     strokeColor: '#000000',
                     shadowBlur: 12,
                     textColor: '#ffffff',
                     highlightColor: '#f5b700',
                     pillColor: '#f5b700',
-                    animation: 'pop', // 'pop' | 'karaoke' | 'fade' | 'slide-up' | 'none'
+                    animation: 'pop', // 'pop' | 'slide' | 'fade' | 'bounce' | 'none'
                     karaoke: true,
                     usePill: false,
                     useGoldGrad: false,
                     useNeon: false,
                     boxBg: false,
+                    boxBgColor: '#0b0e17',
+                    boxBgOpacity: 0.78,
                     posX: 0.5,
                     posY: 0.76
                 },
@@ -1512,10 +1617,11 @@
                     { name: 'Noto Sans Sinhala', label: 'Noto Sans Sinhala (Bold)', weight: '900' },
                     { name: 'Gemunu Libre', label: 'Gemunu Libre (Cinematic)', weight: '800' },
                     { name: 'Yaldevi', label: 'Yaldevi (Modern Clean)', weight: '700' },
-                    { name: 'Abhaya Libre', label: 'Abhaya Libre (Classic)', weight: '800' }
+                    { name: 'Abhaya Libre', label: 'Abhaya Libre (Classic)', weight: '800' },
+                    { name: 'Poppins', label: 'Poppins (English Bold)', weight: '800' }
                 ],
 
-                stickers: [], // [{ id, type:'emoji'|'image', content, imgEl, x, y, size, start, end, anim }]
+                stickers: [],
                 selectedStickerId: null,
                 dragging: null,
                 subBounds: null,
@@ -1524,14 +1630,18 @@
                 tapIndex: -1,
                 tapDraftCues: [],
 
+                // Default export preset: 1080p HD (Recommended) for Android reliability & speed
                 exportRes: 1080,
                 greenScreen: false,
                 isExporting: false,
                 cancelExport: false,
-                exportUrl: null
+                exportUrl: null,
+                exportBlob: null,
+                exportFileName: '',
+                exportMime: ''
             };
 
-            const EMOJIS = ['🔥', '✨', '💯', '👑', '💪', '⚡', '🎯', '❤️', '🎬', '🚀', '🦁', '🙏'];
+            const EMOJIS = ['🔥', '✨', '💯', '💪', '🎯', '👑', '❤️', '⚡', '🚀', '🎬', '💡', '🙌'];
 
             const PRESETS = {
                 'viral-pop': {
@@ -1543,24 +1653,24 @@
                 'motivational-gold': {
                     fontFamily: 'Gemunu Libre', fontWeight: '800', fontSize: 82, strokeWidth: 6,
                     strokeColor: '#1a1207', shadowBlur: 16, textColor: '#fef3c7', highlightColor: '#f5b700',
-                    pillColor: '#d97706', animation: 'slide-up', karaoke: true, usePill: false,
+                    pillColor: '#d97706', animation: 'slide', karaoke: true, usePill: false,
                     useGoldGrad: true, useNeon: false, boxBg: false
                 },
                 'neon-glow': {
                     fontFamily: 'Yaldevi', fontWeight: '700', fontSize: 72, strokeWidth: 4,
-                    strokeColor: '#0b0f19', shadowBlur: 24, textColor: '#ffffff', highlightColor: '#00d2ff',
-                    pillColor: '#a855f7', animation: 'karaoke', karaoke: true, usePill: false,
+                    strokeColor: '#0b0e17', shadowBlur: 24, textColor: '#ffffff', highlightColor: '#22d3ee',
+                    pillColor: '#e879f9', animation: 'pop', karaoke: true, usePill: false,
                     useGoldGrad: false, useNeon: true, boxBg: false
                 },
                 'highlight-pill': {
                     fontFamily: 'Noto Sans Sinhala', fontWeight: '800', fontSize: 68, strokeWidth: 5,
-                    strokeColor: '#000000', shadowBlur: 10, textColor: '#ffffff', highlightColor: '#0b0f19',
-                    pillColor: '#f5b700', animation: 'karaoke', karaoke: true, usePill: true,
+                    strokeColor: '#000000', shadowBlur: 10, textColor: '#ffffff', highlightColor: '#0b0e17',
+                    pillColor: '#f5b700', animation: 'pop', karaoke: true, usePill: true,
                     useGoldGrad: false, useNeon: false, boxBg: false
                 },
                 'clean-minimal': {
                     fontFamily: 'Abhaya Libre', fontWeight: '800', fontSize: 74, strokeWidth: 2,
-                    strokeColor: '#000000', shadowBlur: 10, textColor: '#f8fafc', highlightColor: '#ffd13b',
+                    strokeColor: '#000000', shadowBlur: 10, textColor: '#f8fafc', highlightColor: '#ffd23f',
                     pillColor: '#1e293b', animation: 'fade', karaoke: false, usePill: false,
                     useGoldGrad: false, useNeon: false, boxBg: false
                 }
@@ -1568,30 +1678,30 @@
 
             const DEMO_SUBS = [
                 {
-                    id: 'demo-1', start: 0.2, end: 3.3, text: 'උඹව යට කරන්න දාපු',
+                    id: 'demo-1', start: 0.3, end: 3.6, text: 'උඹව යට කරන්න දාපු',
                     words: [
-                        { word: 'උඹව', start: 0.2, end: 0.9 },
-                        { word: 'යට', start: 0.9, end: 1.5 },
-                        { word: 'කරන්න', start: 1.5, end: 2.4 },
-                        { word: 'දාපු', start: 2.4, end: 3.3 }
+                        { word: 'උඹව', start: 0.3, end: 1.05 },
+                        { word: 'යට', start: 1.05, end: 1.7 },
+                        { word: 'කරන්න', start: 1.7, end: 2.65 },
+                        { word: 'දාපු', start: 2.65, end: 3.6 }
                     ]
                 },
                 {
-                    id: 'demo-2', start: 3.45, end: 6.6, text: 'පස් ගොඩම උඩට නගින',
+                    id: 'demo-2', start: 3.8, end: 7.4, text: 'පස් ගොඩම උඩට නගින',
                     words: [
-                        { word: 'පස්', start: 3.45, end: 4.1 },
-                        { word: 'ගොඩම', start: 4.1, end: 4.9 },
-                        { word: 'උඩට', start: 4.9, end: 5.7 },
-                        { word: 'නගින', start: 5.7, end: 6.6 }
+                        { word: 'පස්', start: 3.8, end: 4.55 },
+                        { word: 'ගොඩම', start: 4.55, end: 5.45 },
+                        { word: 'උඩට', start: 5.45, end: 6.4 },
+                        { word: 'නගින', start: 6.4, end: 7.4 }
                     ]
                 },
                 {
-                    id: 'demo-3', start: 6.75, end: 10.0, text: 'පඩිපෙළ කරගනින්! Never Quit!',
+                    id: 'demo-3', start: 7.6, end: 11.7, text: 'පඩිපෙළ කරගනින්! Never Quit!',
                     words: [
-                        { word: 'පඩිපෙළ', start: 6.75, end: 7.65 },
-                        { word: 'කරගනින්!', start: 7.65, end: 8.55 },
-                        { word: 'Never', start: 8.55, end: 9.25 },
-                        { word: 'Quit!', start: 9.25, end: 10.0 }
+                        { word: 'පඩිපෙළ', start: 7.6, end: 8.7 },
+                        { word: 'කරගනින්!', start: 8.7, end: 9.8 },
+                        { word: 'Never', start: 9.8, end: 10.7 },
+                        { word: 'Quit!', start: 10.7, end: 11.7 }
                     ]
                 }
             ];
@@ -1605,7 +1715,7 @@
                 videoInput: $('videoInput'),
                 fontInput: $('fontInput'),
                 stickerInput: $('stickerInput'),
-                sourceVideo: $('sourceVideo'),
+                previewVideo: $('previewVideo'),
 
                 headerImportBtn: $('headerImportBtn'),
                 headerDemoBtn: $('headerDemoBtn'),
@@ -1630,6 +1740,8 @@
                 playLbl: $('playLbl'),
                 fwdBtn: $('fwdBtn'),
                 muteBtn: $('muteBtn'),
+                volOnIcon: $('volOnIcon'),
+                volOffIcon: $('volOffIcon'),
                 centerBtn: $('centerBtn'),
 
                 // Tab 1
@@ -1677,27 +1789,31 @@
                 cueCountBadge: $('cueCountBadge'),
                 addCueBtn: $('addCueBtn'),
                 clearCuesBtn: $('clearCuesBtn'),
-                offsetMinusBtn: $('offsetMinusBtn'),
-                offsetPlusBtn: $('offsetPlusBtn'),
                 clearConfirmBar: $('clearConfirmBar'),
                 confirmClearYes: $('confirmClearYes'),
                 confirmClearNo: $('confirmClearNo'),
                 cueList: $('cueList'),
 
                 // Tab 3
+                karaokeToggle: $('karaokeToggle'),
                 fontSelect: $('fontSelect'),
                 uploadFontBtn: $('uploadFontBtn'),
                 fontSizeSlider: $('fontSizeSlider'),
                 fontSizeVal: $('fontSizeVal'),
+                posYSlider: $('posYSlider'),
+                posYVal: $('posYVal'),
                 strokeSlider: $('strokeSlider'),
                 strokeVal: $('strokeVal'),
                 shadowSlider: $('shadowSlider'),
                 shadowVal: $('shadowVal'),
-                posYSlider: $('posYSlider'),
-                posYVal: $('posYVal'),
                 textColorInput: $('textColorInput'),
                 highlightColorInput: $('highlightColorInput'),
+                strokeColorInput: $('strokeColorInput'),
                 boxBgToggle: $('boxBgToggle'),
+                boxBgControls: $('boxBgControls'),
+                boxBgColorInput: $('boxBgColorInput'),
+                boxBgOpacitySlider: $('boxBgOpacitySlider'),
+                boxBgOpacityVal: $('boxBgOpacityVal'),
 
                 // Tab 4
                 uploadStickerBtn: $('uploadStickerBtn'),
@@ -1715,15 +1831,22 @@
                 exportStatusTxt: $('exportStatusTxt'),
                 exportPctTxt: $('exportPctTxt'),
                 exportProgressFill: $('exportProgressFill'),
+                exportTimeTxt: $('exportTimeTxt'),
                 cancelExportBtn: $('cancelExportBtn'),
+                exportNoteBox: $('exportNoteBox'),
                 exportReadyBox: $('exportReadyBox'),
-                exportReadyMeta: $('exportReadyMeta'),
+                exportReadyExtBadge: $('exportReadyExtBadge'),
+                exportReadyRes: $('exportReadyRes'),
+                exportReadySize: $('exportReadySize'),
+                exportReadyCodec: $('exportReadyCodec'),
                 downloadExportLink: $('downloadExportLink'),
+                shareExportBtn: $('shareExportBtn'),
 
                 // Settings Modal
                 settingsModal: $('settingsModal'),
                 closeSettingsBtn: $('closeSettingsBtn'),
                 modalApiKeyInput: $('modalApiKeyInput'),
+                toggleKeyVisBtn: $('toggleKeyVisBtn'),
                 modalSaveKeyBtn: $('modalSaveKeyBtn'),
                 modalTestKeyBtn: $('modalTestKeyBtn'),
                 modalClearKeyBtn: $('modalClearKeyBtn'),
@@ -1734,7 +1857,7 @@
             const ctx = dom.previewCanvas.getContext('2d', { alpha: false });
 
             // =================================================================
-            // 5. UTILITIES
+            // 5. HELPER UTILITIES & STRICT DIMENSION CALCULATOR
             // =================================================================
             function toast(msg, type = 'info') {
                 const el = document.createElement('div');
@@ -1745,13 +1868,23 @@
                     el.style.opacity = '0';
                     el.style.transition = 'opacity 0.2s ease';
                     setTimeout(() => el.remove(), 220);
-                }, 3600);
+                }, 4000);
             }
 
             function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
             function uid(p = 'id') { return `${p}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`; }
             function esc(str) {
                 return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+
+            function hexToRgba(hex, alpha) {
+                const clean = String(hex || '#0b0e17').replace('#', '');
+                const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+                const n = parseInt(full, 16);
+                const r = (n >> 16) & 255;
+                const g = (n >> 8) & 255;
+                const b = n & 255;
+                return `rgba(${r}, ${g}, ${b}, ${clamp(alpha, 0, 1).toFixed(2)})`;
             }
 
             function fmtTime(sec) {
@@ -1795,56 +1928,99 @@
                 return btoa(bin);
             }
 
-            function detectExportMime() {
-                if (typeof MediaRecorder === 'undefined') return { mime: '', ext: 'webm', label: 'Unsupported' };
-                const list = [
+            /**
+             * Calculates clean even export dimensions (multiples of 2).
+             * Strictly caps 4K at max 2160x3840 (portrait) or 3840x2160 (landscape)
+             * and snaps standard 9:16 / 16:9 / 1:1 ratios to exact hardware-safe bounds
+             * so Android encoders NEVER receive oddball dimensions like 2160x3842.
+             */
+            function calcExportSize(targetShort) {
+                const vw = Math.max(2, state.videoW || 1080);
+                const vh = Math.max(2, state.videoH || 1920);
+                const ar = vw / vh;
+
+                // Snap standard mobile/desktop ratios cleanly
+                if (Math.abs(ar - 9 / 16) < 0.015) {
+                    if (targetShort >= 2160) return { w: 2160, h: 3840 };
+                    if (targetShort >= 1080) return { w: 1080, h: 1920 };
+                    return { w: 720, h: 1280 };
+                }
+                if (Math.abs(ar - 16 / 9) < 0.015) {
+                    if (targetShort >= 2160) return { w: 3840, h: 2160 };
+                    if (targetShort >= 1080) return { w: 1920, h: 1080 };
+                    return { w: 1280, h: 720 };
+                }
+                if (Math.abs(ar - 1) < 0.015) {
+                    const side = Math.min(targetShort, 2160);
+                    return { w: side, h: side };
+                }
+
+                const maxShort = Math.min(targetShort, 2160);
+                const maxLong = targetShort >= 2160 ? 3840 : targetShort >= 1080 ? 1920 : 1280;
+                let w, h;
+
+                if (ar <= 1) {
+                    w = maxShort;
+                    h = Math.round((w / ar) / 2) * 2;
+                    if (h > maxLong) {
+                        h = maxLong;
+                        w = Math.round((h * ar) / 2) * 2;
+                    }
+                } else {
+                    h = maxShort;
+                    w = Math.round((h * ar) / 2) * 2;
+                    if (w > maxLong) {
+                        w = maxLong;
+                        h = Math.round((w / ar) / 2) * 2;
+                    }
+                }
+
+                w = Math.max(2, Math.floor(w / 2) * 2);
+                h = Math.max(2, Math.floor(h / 2) * 2);
+                return { w, h };
+            }
+
+            /**
+             * Auto-detects best supported MediaRecorder mimeTypes in strict Android-safe order.
+             */
+            function getSupportedExportCodecs() {
+                const ordered = [
                     { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264)' },
+                    { mime: 'video/mp4;codecs=h264,aac', ext: 'mp4', label: 'MP4 (H.264)' },
                     { mime: 'video/mp4', ext: 'mp4', label: 'MP4' },
                     { mime: 'video/webm;codecs=vp9,opus', ext: 'webm', label: 'WebM (VP9)' },
                     { mime: 'video/webm;codecs=vp8,opus', ext: 'webm', label: 'WebM (VP8)' },
                     { mime: 'video/webm', ext: 'webm', label: 'WebM' }
                 ];
-                for (const c of list) {
-                    if (MediaRecorder.isTypeSupported(c.mime)) return c;
+                const supported = [];
+                if (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function') {
+                    for (const c of ordered) {
+                        try {
+                            if (MediaRecorder.isTypeSupported(c.mime)) supported.push(c);
+                        } catch (_) {}
+                    }
                 }
-                return { mime: '', ext: 'webm', label: 'WebM' };
-            }
-
-            function calcExportSize(targetShort) {
-                const ar = state.videoW / state.videoH;
-                let w, h;
-                if (ar <= 1) { w = targetShort; h = Math.round(targetShort / ar); }
-                else { h = targetShort; w = Math.round(targetShort * ar); }
-                w = Math.max(2, w - (w % 2));
-                h = Math.max(2, h - (h % 2));
-                return { w, h };
+                supported.push({ mime: '', ext: 'webm', label: 'Auto Video' });
+                return supported;
             }
 
             // =================================================================
-            // 6. LIVE DYNAMIC GEMINI MODEL DISCOVERY (PERMANENT 404 FIX)
+            // 6. LIVE DYNAMIC GEMINI MODEL DISCOVERY
             // =================================================================
             function rankGeminiModel(modelId) {
                 const id = modelId.toLowerCase();
-                // Priority 1: gemini-2.5-flash (exact) or gemini-flash-latest
                 if (id === 'gemini-2.5-flash') return 10;
-                if (id === 'gemini-flash-latest') return 15;
-                // Priority 2: gemini-3-flash / gemini-3.0-flash / gemini-3-flash-preview or newer non-lite flash
-                if (id === 'gemini-3-flash' || id === 'gemini-3.0-flash' || id === 'gemini-3-flash-preview') return 20;
-                if (/^gemini-([3-9]|\d{2,}).*flash/.test(id) && !id.includes('lite')) return 24;
+                if (id === 'gemini-3-flash' || id === 'gemini-3.0-flash' || id === 'gemini-3-flash-preview') return 14;
+                if (id === 'gemini-2.5-flash-lite') return 18;
+                if (id === 'gemini-flash-latest') return 22;
+                if (/^gemini-([3-9]|\d{2,}).*flash/.test(id) && !id.includes('lite')) return 25;
                 if (id.includes('flash') && !id.includes('lite')) return 28;
-                // Priority 3: gemini-2.5-flash-lite or other flash-lite models
-                if (id === 'gemini-2.5-flash-lite') return 30;
-                if (id.includes('flash-lite') || id.includes('lite')) return 35;
-                // Priority 4: gemini-2.5-pro or other active gemini- models
+                if (id.includes('flash-lite') || id.includes('lite')) return 32;
                 if (id === 'gemini-2.5-pro') return 40;
                 if (id.includes('pro')) return 45;
                 return 50;
             }
 
-            /**
-             * Calls Google's ListModels API dynamically to discover currently active
-             * audio-capable Gemini models for the user's API key (never uses deprecated 1.5/2.0).
-             */
             async function fetchActiveGeminiModels(apiKey) {
                 const key = String(apiKey || '').trim();
                 const url = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`;
@@ -1855,11 +2031,10 @@
                     err.status = res.status;
                     throw err;
                 }
-
                 const json = await res.json();
                 const rawList = Array.isArray(json.models) ? json.models : [];
 
-                const active = rawList
+                return rawList
                     .filter(m => {
                         if (!m || !m.name) return false;
                         const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
@@ -1875,8 +2050,6 @@
                         const diff = rankGeminiModel(a) - rankGeminiModel(b);
                         return diff !== 0 ? diff : a.localeCompare(b);
                     });
-
-                return active;
             }
 
             function populateModelDropdown(models) {
@@ -1897,7 +2070,6 @@
                     dom.modelSelect.appendChild(opt);
                 });
 
-                // Restore saved selection if still available, else default to auto
                 if (state.selectedModel !== 'auto' && list.includes(state.selectedModel)) {
                     dom.modelSelect.value = state.selectedModel;
                 } else {
@@ -1905,7 +2077,6 @@
                     dom.modelSelect.value = 'auto';
                     localStorage.setItem(MODEL_STORAGE, 'auto');
                 }
-
                 dom.modelCountBadge.textContent = models.length ? `${models.length} Active` : 'Auto';
             }
 
@@ -1944,16 +2115,16 @@
                     const previewList = (active.length ? active : FALLBACK_MODELS).slice(0, 4).join(', ');
                     const okMsg = active.length
                         ? `✅ API Key වැඩ! Active models (${active.length}): ${previewList}${active.length > 4 ? '...' : ''}`
-                        : `✅ API Key වැඩ! Default fallback models සූදානම්: ${previewList}`;
+                        : `✅ API Key වැඩ! Fallback models සූදානම්: ${previewList}`;
                     setModelStatus(okMsg, 'ok');
                     if (modalOutputEl) { modalOutputEl.textContent = okMsg; modalOutputEl.className = 'status-note ok'; modalOutputEl.classList.remove('hidden'); }
-                    toast('API Key වැඩ! Active models යාවත්කාලීන කළා.', 'success');
+                    toast('API Key වැඩ! Active models refresh කළා.', 'success');
                     return active;
                 } catch (err) {
                     populateModelDropdown([]);
                     let friendly = `❌ API Key පරීක්ෂාව අසාර්ථකයි (HTTP ${err.status || 'Network'}): ${err.message || ''}`;
                     if (err.status === 400 || err.status === 401 || err.status === 403) {
-                        friendly = `❌ API Key එක වැරදියි හෝ අවලංගුයි (HTTP ${err.status}). aistudio.google.com/apikey වලින් හරි Key එක copy කරලා ආයේ Save කරන්න.`;
+                        friendly = `❌ API Key එක වැරදියි හෝ අවලංගුයි (HTTP ${err.status}). aistudio.google.com/apikey වලින් හරි Key එක copy කරලා Save කරන්න.`;
                     }
                     setModelStatus(friendly, 'err');
                     if (modalOutputEl) { modalOutputEl.textContent = friendly; modalOutputEl.className = 'status-note err'; modalOutputEl.classList.remove('hidden'); }
@@ -1972,7 +2143,7 @@
 
                 if (hasKey) {
                     dom.apiStatusBar.className = 'api-bar ok';
-                    dom.apiStatusTitle.style.color = '#4ade80';
+                    dom.apiStatusTitle.style.color = '#4ADE80';
                     dom.apiStatusTitle.textContent = '✅ Gemini API Key සම්බන්ධයි';
                     dom.apiStatusSub.textContent = 'Auto-Subtitles (Sinhala + English) පාවිච්චි කරන්න සූදානම්.';
                     dom.quickTestBtn.classList.remove('hidden');
@@ -1993,11 +2164,10 @@
                 const k = String(rawKey || '').trim();
                 state.apiKey = k;
                 if (k) {
-                    localStorage.setItem(KEY_STORAGE, k);
+                    localStorage.setItem(PRIMARY_KEY_STORAGE, k);
                     if (!silent) toast('Gemini API Key එක save කළා!', 'success');
                 } else {
-                    localStorage.removeItem(KEY_STORAGE);
-                    localStorage.removeItem(LEGACY_KEY_STORAGE);
+                    MIGRATE_KEY_NAMES.forEach(n => localStorage.removeItem(n));
                     state.discoveredModels = [];
                     populateModelDropdown([]);
                     dom.modelStatusBox.classList.add('hidden');
@@ -2007,7 +2177,7 @@
             }
 
             // =================================================================
-            // 7. 8kHz MONO WAV EXTRACTOR & GEMINI SUBTITLE GENERATOR
+            // 7. 8kHz MONO WAV EXTRACTOR + <12MB FALLBACK + AUTO AI SUBTITLES
             // =================================================================
             function encodeWav16Mono(samples, sampleRate) {
                 const len = samples.length;
@@ -2045,7 +2215,7 @@
                 let decoded;
                 try {
                     decoded = await ac.decodeAudioData(rawBuf);
-                    rawBuf = null; // Free large 4K video buffer immediately for mobile GC
+                    rawBuf = null; // Free memory immediately on mobile
                 } finally {
                     ac.close().catch(() => {});
                 }
@@ -2061,6 +2231,7 @@
                 const rendered = await offline.startRendering();
                 const wavBuf = encodeWav16Mono(rendered.getChannelData(0), targetRate);
                 return {
+                    mimeType: 'audio/wav',
                     base64: arrayBufToBase64(wavBuf),
                     sizeKB: Math.round(wavBuf.byteLength / 1024),
                     duration: decoded.duration
@@ -2069,16 +2240,11 @@
 
             function robustParseSubtitlesJson(rawText) {
                 let s = String(rawText || '').trim();
-                // Strip ```json ... ``` markdown fences if any
                 const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
                 if (fence) s = fence[1].trim();
-
-                // Extract outermost [...] JSON array block
                 const startIdx = s.indexOf('[');
                 const endIdx = s.lastIndexOf(']');
-                if (startIdx !== -1 && endIdx > startIdx) {
-                    s = s.slice(startIdx, endIdx + 1);
-                }
+                if (startIdx !== -1 && endIdx > startIdx) s = s.slice(startIdx, endIdx + 1);
 
                 const parsed = JSON.parse(s);
                 if (Array.isArray(parsed)) return parsed;
@@ -2110,16 +2276,25 @@
                 dom.generateAiBtn.disabled = true;
 
                 try {
-                    // STEP 1: Extract lightweight 8kHz 16-bit Mono WAV
-                    setAiProgress(20, '1/3 Audio වෙන් කරමින්...');
-                    let wavData;
+                    setAiProgress(20, '1/3 Audio වෙන් කරමින් (8kHz WAV)...');
+                    let mediaPayload;
                     try {
-                        wavData = await extract8kHzMonoWav(state.videoFile);
+                        mediaPayload = await extract8kHzMonoWav(state.videoFile);
                     } catch (audErr) {
-                        throw new Error(`Audio වෙන් කිරීම අසාර්ථකයි (${audErr.message || 'Unsupported codec or low RAM'}). 1080p MP4 එකක් try කරන්න හෝ "Tap-to-Sync (Offline)" පාවිච්චි කරන්න.`);
+                        if (state.videoFile.size < 12 * 1024 * 1024) {
+                            setAiProgress(32, '1/3 Small file fallback සූදානම් කරමින්...');
+                            const rawBuf = await state.videoFile.arrayBuffer();
+                            mediaPayload = {
+                                mimeType: state.videoFile.type || 'video/mp4',
+                                base64: arrayBufToBase64(rawBuf),
+                                sizeKB: Math.round(rawBuf.byteLength / 1024),
+                                duration: state.duration || 30
+                            };
+                        } else {
+                            throw new Error(`Audio වෙන් කිරීම අසාර්ථකයි (${audErr.message || 'Unsupported audio codec'}). 1080p MP4 එකක් try කරන්න හෝ "Tap-to-Sync (Offline)" පාවිච්චි කරන්න.`);
+                        }
                     }
 
-                    // STEP 2: Discover / Verify Active Models Dynamically
                     setAiProgress(48, '2/3 Active AI Model පරීක්ෂා කරමින්...');
                     let candidateModels = [];
                     if (apiKey) {
@@ -2128,9 +2303,7 @@
                                 const live = await fetchActiveGeminiModels(apiKey);
                                 state.discoveredModels = live;
                                 populateModelDropdown(live);
-                            } catch (_) {
-                                // Use curated non-deprecated fallback list if ListModels fails
-                            }
+                            } catch (_) {}
                         }
                         const pool = state.discoveredModels.length ? state.discoveredModels : FALLBACK_MODELS;
                         if (state.selectedModel !== 'auto' && state.selectedModel) {
@@ -2139,30 +2312,28 @@
                             candidateModels = [...pool];
                         }
                     } else {
-                        // In case user tests inside hosted preview with injected key
                         candidateModels = ['gemini-3-flash-preview', ...FALLBACK_MODELS];
                     }
 
-                    // STEP 3: Generate Sinhala + English Subtitles via Standard v1beta generateContent
                     const refScript = dom.refScriptInput.value.trim();
                     const wCount = state.wordsPerChunk;
-                    const durStr = (wavData.duration || state.duration || 30).toFixed(2);
+                    const durStr = (mediaPayload.duration || state.duration || 30).toFixed(2);
 
                     const promptParts = [
                         `You are an expert Sinhala and English video subtitle transcriber.`,
-                        `Listen carefully to the attached audio (total duration: ${durStr} seconds).`,
-                        `Transcribe ALL spoken Sinhala and English words accurately with precise start and end timestamps in seconds (e.g. 0.4, 2.1).`,
-                        `RULES:`,
-                        `1. Write ALL Sinhala speech in proper Sinhala Unicode script (සිංහල අකුරු) — NEVER use Singlish/romanized Sinhala.`,
+                        `Listen carefully to the attached audio/video (duration: ${durStr} seconds).`,
+                        `Transcribe ALL spoken Sinhala and English words accurately with precise start and end timestamps in seconds.`,
+                        `STRICT RULES:`,
+                        `1. Write ALL Sinhala speech in accurate Sinhala Unicode script (සිංහල අකුරු) — NEVER use Singlish.`,
                         `2. Keep spoken English words in natural English.`,
-                        `3. Group captions tightly into ${wCount} words per subtitle line (adjusted naturally for speech pauses).`,
-                        `4. Return ONLY a JSON array of objects in this exact format: [{"start": 0.4, "end": 2.1, "text": "උදාහරණ පේළිය"}].`,
-                        `5. Timestamps must be numbers in seconds between 0 and ${durStr}, strictly increasing, and tightly aligned to the voice.`
+                        `3. Group captions tightly into ${wCount} words per subtitle line.`,
+                        `4. Return ONLY a strict JSON array: [{"start": 0.4, "end": 2.1, "text": "උදාහරණ පේළිය", "words": [{"word": "උදාහරණ", "start": 0.4, "end": 1.2}, {"word": "පේළිය", "start": 1.2, "end": 2.1}]}].`,
+                        `5. Timestamps must be numbers in seconds between 0 and ${durStr}, strictly increasing and aligned tightly to voice.`
                     ];
 
                     if (refScript) {
                         promptParts.push(
-                            `\nREFERENCE SCRIPT PROVIDED BY USER:\nStrictly use the EXACT Sinhala/English spelling and wording from this script while aligning the start and end timestamps precisely to the spoken audio:\n"""\n${refScript}\n"""`
+                            `\nREFERENCE SCRIPT PROVIDED BY USER:\nUse the EXACT Sinhala/English spelling and wording from this script while aligning timestamps precisely to the voice:\n"""\n${refScript}\n"""`
                         );
                     }
 
@@ -2172,8 +2343,8 @@
                                 { text: promptParts.join('\n') },
                                 {
                                     inline_data: {
-                                        mime_type: 'audio/wav',
-                                        data: wavData.base64
+                                        mime_type: mediaPayload.mimeType,
+                                        data: mediaPayload.base64
                                     }
                                 }
                             ]
@@ -2190,7 +2361,7 @@
 
                     for (let i = 0; i < candidateModels.length; i++) {
                         const model = candidateModels[i];
-                        setAiProgress(68 + Math.min(22, i * 6), `3/3 සිංහල + English Subtitles සාදමින්... (${model}, ${wavData.sizeKB}KB)`);
+                        setAiProgress(68 + Math.min(22, i * 6), `3/3 සිංහල + English Subtitles සාදමින්... (${model}, ${mediaPayload.sizeKB}KB)`);
 
                         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
                         let res;
@@ -2221,11 +2392,7 @@
                         }
                         triedErrors.push(`• ${model} → HTTP ${res.status}: ${shortMsg}`);
 
-                        // Retry next model ONLY on 404 (not found), 429 (quota/rate limit), or 503 (overloaded)
-                        if (res.status === 404 || res.status === 429 || res.status === 503) {
-                            continue;
-                        }
-                        // For 400/401/403 (bad key or bad request), stop trying further models
+                        if (res.status === 404 || res.status === 429 || res.status === 503) continue;
                         break;
                     }
 
@@ -2233,23 +2400,19 @@
                         const keyHint = !apiKey
                             ? '\n\n🔑 Gemini API Key එකක් save කරලා නැහැ! උඩ Setup කොටුවේ Key එක save කරලා try කරන්න.'
                             : '\n\n💡 ඉඟිය: "Test Key & Refresh Models" ඔබලා active models check කරන්න, නැත්නම් "Tap-to-Sync (Offline)" පාවිච්චි කරන්න.';
-                        dom.aiErrorBox.textContent = `❌ සියලුම AI Models අසාර්ථක වුණා:\n${triedErrors.join('\n')}${keyHint}`;
+                        dom.aiErrorBox.textContent = `❌ AI Subtitle සෑදීම අසාර්ථක වුණා:\n${triedErrors.join('\n')}${keyHint}`;
                         dom.aiErrorBox.classList.remove('hidden');
                         dom.aiProgressBox.classList.add('hidden');
                         return;
                     }
 
                     const rawText = succeededData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                    if (!rawText) {
-                        throw new Error(`Model (${usedModel}) හිස් ප්‍රතිචාරයක් ලබා දුන්නා. Audio එකේ කතා හඬ පැහැදිලිද බලන්න.`);
-                    }
+                    if (!rawText) throw new Error(`Model (${usedModel}) හිස් ප්‍රතිචාරයක් දුන්නා. Video එකේ කතා හඬ පැහැදිලිද බලන්න.`);
 
                     const parsed = robustParseSubtitlesJson(rawText);
-                    if (!parsed.length) {
-                        throw new Error('Audio එකෙන් subtitles හදාගන්න බැරි වුණා (No spoken captions parsed).');
-                    }
+                    if (!parsed.length) throw new Error('Audio එකෙන් subtitles හදාගන්න බැරි වුණා.');
 
-                    const maxDur = state.duration || wavData.duration || 60;
+                    const maxDur = state.duration || mediaPayload.duration || 60;
                     const cues = parsed
                         .filter(item => item && typeof item.text === 'string' && item.text.trim())
                         .map(item => {
@@ -2267,21 +2430,19 @@
                         })
                         .sort((a, b) => a.start - b.start);
 
-                    if (!cues.length) {
-                        throw new Error('වලංගු subtitle පේළි හමු නොවුණි.');
-                    }
+                    if (!cues.length) throw new Error('වලංගු subtitle පේළි හමු නොවුණි.');
 
                     state.subtitles = cues;
                     renderCueList();
                     setAiProgress(100, `✅ සාර්ථකයි! (${usedModel})`);
-                    setModelStatus(`✅ අවසන් වරට භාවිත කළ Model එක: ${usedModel} (${cues.length} lines)`, 'ok');
+                    setModelStatus(`✅ භාවිත කළ Model එක: ${usedModel} (${cues.length} lines)`, 'ok');
                     seekTo(cues[0].start + 0.02);
                     toast(`සුපිරි! Subtitle lines ${cues.length}ක් හැදුවා (${usedModel})`, 'success');
 
                     setTimeout(() => {
                         dom.aiProgressBox.classList.add('hidden');
                         switchTab('edit');
-                    }, 750);
+                    }, 700);
 
                 } catch (err) {
                     dom.aiProgressBox.classList.add('hidden');
@@ -2301,7 +2462,7 @@
             let activeCueDomId = null;
 
             function requestSingleRender() {
-                if (state.isPlaying || singleRenderRafId) return;
+                if (state.isPlaying || state.isExporting || singleRenderRafId) return;
                 singleRenderRafId = requestAnimationFrame(() => {
                     singleRenderRafId = null;
                     drawPreviewNow();
@@ -2323,8 +2484,8 @@
                         state.currentTime += dt;
                         if (state.currentTime >= state.duration) state.currentTime = 0;
                     } else if (state.videoLoaded) {
-                        state.currentTime = dom.sourceVideo.currentTime;
-                        if (dom.sourceVideo.ended) {
+                        state.currentTime = dom.previewVideo.currentTime;
+                        if (dom.previewVideo.ended) {
                             pauseVideo();
                             return;
                         }
@@ -2355,13 +2516,13 @@
                 if (availW / availH > ar) { cssH = availH; cssW = availH * ar; }
                 else { cssW = availW; cssH = availW / ar; }
 
-                // Strict max 720p cap for smooth zero-freeze mobile rendering
+                // Cap preview backing store to max 720px on the long edge
                 const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
                 let pxW = Math.round(cssW * dpr);
                 let pxH = Math.round(cssH * dpr);
                 const maxSide = Math.max(pxW, pxH);
-                if (maxSide > PREVIEW_MAX_RES) {
-                    const ratio = PREVIEW_MAX_RES / maxSide;
+                if (maxSide > PREVIEW_MAX_EDGE) {
+                    const ratio = PREVIEW_MAX_EDGE / maxSide;
                     pxW = Math.max(2, Math.round(pxW * ratio));
                     pxH = Math.max(2, Math.round(pxH * ratio));
                 }
@@ -2392,22 +2553,22 @@
 
             function calcAnim(type, elapsed, sf) {
                 let scale = 1, dy = 0, alpha = 1;
-                if (type === 'pop' || type === 'karaoke') {
+                if (type === 'pop') {
                     const t = clamp(elapsed / 0.16, 0, 1);
-                    scale = t < 0.65 ? (0.76 + (t / 0.65) * 0.32) : (1.08 - ((t - 0.65) / 0.35) * 0.08);
+                    scale = t < 0.65 ? (0.74 + (t / 0.65) * 0.34) : (1.08 - ((t - 0.65) / 0.35) * 0.08);
+                    alpha = clamp(t * 3, 0, 1);
+                } else if (type === 'bounce') {
+                    const t = clamp(elapsed / 0.34, 0, 1);
+                    scale = 1 + Math.sin(t * Math.PI * 2.5) * 0.14 * (1 - t);
+                    dy = -Math.abs(Math.sin(t * Math.PI * 2)) * 18 * sf * (1 - t);
                     alpha = clamp(t * 3, 0, 1);
                 } else if (type === 'fade') {
-                    alpha = clamp(elapsed / 0.24, 0, 1);
-                } else if (type === 'slide-up') {
+                    alpha = clamp(elapsed / 0.25, 0, 1);
+                } else if (type === 'slide') {
                     const t = clamp(elapsed / 0.22, 0, 1);
                     const ease = 1 - Math.pow(1 - t, 3);
-                    dy = (1 - ease) * 34 * sf;
+                    dy = (1 - ease) * 36 * sf;
                     alpha = ease;
-                } else if (type === 'bounce') {
-                    const t = clamp(elapsed / 0.35, 0, 1);
-                    scale = 1 + Math.sin(t * Math.PI * 2.5) * 0.14 * (1 - t);
-                    dy = -Math.abs(Math.sin(t * Math.PI * 2)) * 16 * sf * (1 - t);
-                    alpha = clamp(t * 3, 0, 1);
                 } else if (type === 'float') {
                     dy = Math.sin(elapsed * 3.5) * 10 * sf;
                     alpha = clamp(elapsed / 0.2, 0, 1);
@@ -2417,30 +2578,30 @@
 
             function drawDemoBg(c, w, h, t) {
                 const g = c.createLinearGradient(0, 0, w, h);
-                g.addColorStop(0, '#0b0f19');
-                g.addColorStop(0.5, '#171d36');
-                g.addColorStop(1, '#0b0f19');
+                g.addColorStop(0, '#0B0E17');
+                g.addColorStop(0.5, '#171E36');
+                g.addColorStop(1, '#0B0E17');
                 c.fillStyle = g;
                 c.fillRect(0, 0, w, h);
 
-                const gx = w * (0.5 + Math.sin(t * 0.65) * 0.15);
-                const gy = h * 0.32;
-                const orb = c.createRadialGradient(gx, gy, 0, gx, gy, w * 0.65);
-                orb.addColorStop(0, 'rgba(245, 183, 0, 0.25)');
-                orb.addColorStop(0.55, 'rgba(168, 85, 247, 0.12)');
+                const gx = w * (0.5 + Math.sin(t * 0.65) * 0.16);
+                const gy = h * 0.33;
+                const orb = c.createRadialGradient(gx, gy, 0, gx, gy, w * 0.68);
+                orb.addColorStop(0, 'rgba(245, 183, 0, 0.26)');
+                orb.addColorStop(0.55, 'rgba(232, 121, 249, 0.13)');
                 orb.addColorStop(1, 'rgba(0,0,0,0)');
                 c.fillStyle = orb;
                 c.fillRect(0, 0, w, h);
 
                 const s = Math.min(w, h) / 1080;
                 c.save();
-                c.strokeStyle = 'rgba(0, 210, 255, 0.24)';
+                c.strokeStyle = 'rgba(34, 211, 238, 0.28)';
                 c.lineWidth = Math.max(1.5, 3 * s);
                 c.beginPath();
-                c.arc(w * 0.5, h * 0.36, w * (0.20 + Math.sin(t * 1.5) * 0.008), 0, Math.PI * 2);
+                c.arc(w * 0.5, h * 0.36, w * (0.20 + Math.sin(t * 1.4) * 0.01), 0, Math.PI * 2);
                 c.stroke();
 
-                c.fillStyle = 'rgba(248, 250, 252, 0.34)';
+                c.fillStyle = 'rgba(248, 250, 252, 0.36)';
                 c.font = `800 ${Math.round(30 * s)}px Inter, sans-serif`;
                 c.textAlign = 'center';
                 c.fillText('KOKI sub AI✨️ 9:16 DEMO', w * 0.5, h * 0.12);
@@ -2459,14 +2620,14 @@
                 } else if (videoEl && videoEl.readyState >= 2) {
                     targetCtx.drawImage(videoEl, 0, 0, w, h);
                 } else {
-                    targetCtx.fillStyle = '#0b0f19';
+                    targetCtx.fillStyle = '#0B0E17';
                     targetCtx.fillRect(0, 0, w, h);
                 }
 
                 const refBase = Math.min(w, h);
                 const sf = refBase / 1080;
 
-                // 1. Draw Active Stickers
+                // 1. Draw Active Stickers (scale + rotation + animation)
                 for (let i = 0; i < state.stickers.length; i++) {
                     const stk = state.stickers[i];
                     if (time < stk.start || time > stk.end) continue;
@@ -2474,10 +2635,12 @@
                     const cx = stk.x * w;
                     const cy = stk.y * h;
                     const sz = stk.size * refBase;
+                    const rad = ((stk.rotation || 0) * Math.PI) / 180;
 
                     targetCtx.save();
                     targetCtx.globalAlpha = an.alpha;
                     targetCtx.translate(cx, cy + an.dy);
+                    targetCtx.rotate(rad);
                     targetCtx.scale(an.scale, an.scale);
 
                     if (stk.type === 'emoji') {
@@ -2493,7 +2656,7 @@
                     }
 
                     if (!isExport && stk.id === state.selectedStickerId) {
-                        targetCtx.strokeStyle = '#f5b700';
+                        targetCtx.strokeStyle = '#F5B700';
                         targetCtx.lineWidth = Math.max(2, 3 * sf);
                         targetCtx.setLineDash([8 * sf, 5 * sf]);
                         targetCtx.strokeRect(-sz * 0.56, -sz * 0.56, sz * 1.12, sz * 1.12);
@@ -2523,8 +2686,6 @@
                 for (let i = 0; i < words.length; i++) {
                     if (time >= words[i].start) activeIdx = i;
                 }
-
-                const useKaraoke = st.karaoke || st.animation === 'karaoke';
 
                 targetCtx.save();
                 targetCtx.font = `${st.fontWeight} ${fontSize}px "${st.fontFamily}", "Noto Sans Sinhala", sans-serif`;
@@ -2568,12 +2729,12 @@
                 targetCtx.translate(cx, cy + cueAnim.dy);
                 targetCtx.scale(cueAnim.scale, cueAnim.scale);
 
-                // Optional Text Box Background
+                // Optional Background Pill Box
                 if (st.boxBg) {
                     const padX = 28 * sf;
                     const padY = 16 * sf;
-                    targetCtx.fillStyle = 'rgba(11, 15, 25, 0.78)';
-                    roundRectPath(targetCtx, -maxW / 2 - padX, -totalH / 2 - padY, maxW + padX * 2, totalH + padY * 2, 22 * sf);
+                    targetCtx.fillStyle = hexToRgba(st.boxBgColor, st.boxBgOpacity);
+                    roundRectPath(targetCtx, -maxW / 2 - padX, -totalH / 2 - padY, maxW + padX * 2, totalH + padY * 2, 24 * sf);
                     targetCtx.fill();
                 }
 
@@ -2587,12 +2748,12 @@
                     for (let wi = 0; wi < lObj.items.length; wi++) {
                         const item = lObj.items[wi];
                         const wordCx = xCursor + item.width / 2;
-                        const isActive = useKaraoke && (item.idx === activeIdx);
+                        const isActive = st.karaoke && (item.idx === activeIdx);
 
                         targetCtx.save();
                         targetCtx.translate(wordCx, y);
 
-                        if (isActive && (st.animation === 'pop' || st.animation === 'karaoke')) {
+                        if (isActive && (st.animation === 'pop' || st.animation === 'bounce')) {
                             const wt = clamp((time - item.start) / 0.12, 0, 1);
                             const zoom = 1 + 0.14 * Math.sin(wt * Math.PI * 0.5);
                             targetCtx.scale(zoom, zoom);
@@ -2610,7 +2771,7 @@
                         targetCtx.textBaseline = 'middle';
 
                         if (st.useNeon) {
-                            targetCtx.shadowColor = isActive ? '#00d2ff' : '#a855f7';
+                            targetCtx.shadowColor = isActive ? '#22D3EE' : '#E879F9';
                             targetCtx.shadowBlur = Math.max(12, st.shadowBlur) * sf;
                             targetCtx.shadowOffsetX = 0;
                             targetCtx.shadowOffsetY = 0;
@@ -2638,13 +2799,13 @@
                         if (st.useGoldGrad && !(st.usePill && isActive)) {
                             const gg = targetCtx.createLinearGradient(0, -fontSize * 0.55, 0, fontSize * 0.55);
                             if (isActive) {
-                                gg.addColorStop(0, '#ffffff');
-                                gg.addColorStop(0.45, '#fef08a');
-                                gg.addColorStop(1, '#f5b700');
+                                gg.addColorStop(0, '#FFFFFF');
+                                gg.addColorStop(0.45, '#FEF08A');
+                                gg.addColorStop(1, '#F5B700');
                             } else {
-                                gg.addColorStop(0, '#fef3c7');
-                                gg.addColorStop(0.5, '#f5b700');
-                                gg.addColorStop(1, '#b45309');
+                                gg.addColorStop(0, '#FEF3C7');
+                                gg.addColorStop(0.5, '#F5B700');
+                                gg.addColorStop(1, '#B45309');
                             }
                             targetCtx.fillStyle = gg;
                         } else {
@@ -2661,16 +2822,30 @@
             }
 
             function drawPreviewNow() {
-                const t = state.isDemo ? state.currentTime : (dom.sourceVideo.currentTime || 0);
-                renderFrame(ctx, dom.previewCanvas.width, dom.previewCanvas.height, dom.sourceVideo, t, {
+                const t = state.isDemo ? state.currentTime : (dom.previewVideo.currentTime || 0);
+                renderFrame(ctx, dom.previewCanvas.width, dom.previewCanvas.height, dom.previewVideo, t, {
                     isExport: false,
                     greenScreen: state.greenScreen
                 });
             }
 
             // =================================================================
-            // 9. PLAYBACK, IMPORT & DEMO
+            // 9. PLAYBACK, MUTE SYNC, IMPORT & DEMO
             // =================================================================
+            function applySpeakerMuteState() {
+                const vid = dom.previewVideo;
+                if (vid._audioPipe) {
+                    // When Web Audio graph is attached, keep element unmuted and control speakerGain
+                    vid.muted = false;
+                    vid.volume = 1;
+                    vid._audioPipe.speakerGain.gain.value = state.isMuted ? 0 : 1;
+                } else {
+                    vid.muted = state.isMuted;
+                }
+                dom.volOnIcon.classList.toggle('hidden', state.isMuted);
+                dom.volOffIcon.classList.toggle('hidden', !state.isMuted);
+            }
+
             function syncTransportUI() {
                 dom.scrubber.value = state.currentTime;
                 dom.curTimeTxt.textContent = fmtTime(state.currentTime);
@@ -2688,6 +2863,7 @@
             }
 
             function playVideo() {
+                if (state.isExporting) return;
                 if (!state.videoLoaded && !state.isDemo) {
                     toast('මුලින්ම Video එකක් Import කරන්න හෝ "Demo" ඔබන්න.', 'warning');
                     return;
@@ -2696,7 +2872,13 @@
                 state.isPlaying = true;
                 dom.playIcon.textContent = '⏸';
                 dom.playLbl.textContent = 'Pause';
-                if (!state.isDemo) dom.sourceVideo.play().catch(() => {});
+                if (!state.isDemo) {
+                    if (dom.previewVideo._audioPipe && dom.previewVideo._audioPipe.ctx.state === 'suspended') {
+                        dom.previewVideo._audioPipe.ctx.resume().catch(() => {});
+                    }
+                    applySpeakerMuteState();
+                    dom.previewVideo.play().catch(() => {});
+                }
                 startPlaybackLoop();
             }
 
@@ -2705,14 +2887,15 @@
                 stopPlaybackLoop();
                 dom.playIcon.textContent = '▶';
                 dom.playLbl.textContent = 'Play';
-                if (!state.isDemo) dom.sourceVideo.pause();
-                drawPreviewNow();
+                if (!state.isDemo && !state.isExporting) dom.previewVideo.pause();
+                if (!state.isExporting) drawPreviewNow();
             }
 
             function seekTo(sec) {
+                if (state.isExporting) return;
                 sec = clamp(sec, 0, Math.max(0.1, state.duration));
                 state.currentTime = sec;
-                if (!state.isDemo && state.videoLoaded) dom.sourceVideo.currentTime = sec;
+                if (!state.isDemo && state.videoLoaded) dom.previewVideo.currentTime = sec;
                 syncTransportUI();
                 syncActiveCueHighlight();
                 requestSingleRender();
@@ -2720,20 +2903,25 @@
 
             function loadVideoFile(file) {
                 if (!file) return;
+                if (state.isExporting) {
+                    toast('Export අවසන් වෙනකන් රැඳෙන්න.', 'warning');
+                    return;
+                }
                 pauseVideo();
                 if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
 
                 state.videoFile = file;
                 state.videoUrl = URL.createObjectURL(file);
                 state.isDemo = false;
-                dom.sourceVideo.src = state.videoUrl;
-                dom.sourceVideo.load();
+                dom.previewVideo.playsInline = true;
+                dom.previewVideo.src = state.videoUrl;
+                dom.previewVideo.load();
 
-                dom.sourceVideo.onloadedmetadata = () => {
+                dom.previewVideo.onloadedmetadata = () => {
                     state.videoLoaded = true;
-                    state.videoW = dom.sourceVideo.videoWidth || 1080;
-                    state.videoH = dom.sourceVideo.videoHeight || 1920;
-                    state.duration = dom.sourceVideo.duration || 10;
+                    state.videoW = dom.previewVideo.videoWidth || 1080;
+                    state.videoH = dom.previewVideo.videoHeight || 1920;
+                    state.duration = dom.previewVideo.duration || 10;
                     state.currentTime = 0;
 
                     dom.emptyOverlay.classList.add('hidden');
@@ -2759,32 +2947,38 @@
                     }
 
                     dom.aiErrorBox.classList.add('hidden');
+                    dom.exportReadyBox.classList.add('hidden');
+                    dom.exportNoteBox.classList.add('hidden');
+                    applySpeakerMuteState();
                     syncTransportUI();
                     resizePreviewCanvas();
                     toast('Video එක load වුණා! දැන් Auto-Generate ඔබන්න.', 'success');
                 };
 
-                dom.sourceVideo.onloadeddata = () => drawPreviewNow();
-                dom.sourceVideo.onseeked = () => { if (!state.isPlaying) drawPreviewNow(); };
-                dom.sourceVideo.onpause = () => { if (state.isPlaying && !state.isDemo) pauseVideo(); };
-                dom.sourceVideo.onended = () => pauseVideo();
-                dom.sourceVideo.onerror = () => toast('මේ video එක play කරන්න බැහැ. MP4 (H.264) try කරන්න.', 'error');
+                dom.previewVideo.onloadeddata = () => { if (!state.isExporting) drawPreviewNow(); };
+                dom.previewVideo.onseeked = () => { if (!state.isPlaying && !state.isExporting) drawPreviewNow(); };
+                dom.previewVideo.onpause = () => { if (state.isPlaying && !state.isDemo && !state.isExporting) pauseVideo(); };
+                dom.previewVideo.onended = () => { if (!state.isExporting) pauseVideo(); };
+                dom.previewVideo.onerror = () => {
+                    if (!state.isExporting) toast('මේ video එක play කරන්න බැහැ. MP4 (H.264) try කරන්න.', 'error');
+                };
             }
 
             function startDemoMode() {
+                if (state.isExporting) return;
                 pauseVideo();
                 state.isDemo = true;
                 state.videoLoaded = false;
                 state.videoFile = null;
                 state.videoW = 1080;
                 state.videoH = 1920;
-                state.duration = 10.2;
-                state.currentTime = 0.25;
+                state.duration = 12.0;
+                state.currentTime = 0.35;
 
                 state.subtitles = JSON.parse(JSON.stringify(DEMO_SUBS));
                 state.stickers = [
-                    { id: uid('stk'), type: 'emoji', content: '🔥', imgEl: null, x: 0.5, y: 0.27, size: 0.16, start: 0.2, end: 6.6, anim: 'bounce' },
-                    { id: uid('stk'), type: 'emoji', content: '👑', imgEl: null, x: 0.5, y: 0.27, size: 0.17, start: 6.75, end: 10.2, anim: 'pop' }
+                    { id: uid('stk'), type: 'emoji', content: '🔥', imgEl: null, x: 0.5, y: 0.27, size: 0.16, rotation: 0, start: 0.3, end: 7.4, anim: 'bounce' },
+                    { id: uid('stk'), type: 'emoji', content: '👑', imgEl: null, x: 0.5, y: 0.27, size: 0.17, rotation: -6, start: 7.6, end: 12.0, anim: 'pop' }
                 ];
 
                 dom.emptyOverlay.classList.add('hidden');
@@ -2792,15 +2986,17 @@
                 dom.resBadge.textContent = '1080×1920';
                 dom.resBadge.classList.remove('hidden');
                 dom.fileNameTxt.textContent = 'KOKI Motivational Demo (9:16)';
-                dom.fileMetaTxt.textContent = '1080×1920 • 10.2s • Sinhala + English';
+                dom.fileMetaTxt.textContent = '1080×1920 • 12.0s • Sinhala + English';
                 dom.scrubber.max = state.duration;
+                dom.exportReadyBox.classList.add('hidden');
+                dom.exportNoteBox.classList.add('hidden');
 
                 syncTransportUI();
                 renderCueList();
                 renderStickerList();
                 resizePreviewCanvas();
                 playVideo();
-                toast('Demo Preview active! Styles, Stickers සහ Dragging test කරන්න.', 'success');
+                toast('12s Animated Demo active! Styles, Stickers සහ Export test කරන්න.', 'success');
             }
 
             // =================================================================
@@ -2824,9 +3020,7 @@
                 } else {
                     const n = parseInt(mode, 10) || 3;
                     const words = raw.replace(/\s+/g, ' ').split(' ').filter(Boolean);
-                    for (let i = 0; i < words.length; i += n) {
-                        lines.push(words.slice(i, i + n).join(' '));
-                    }
+                    for (let i = 0; i < words.length; i += n) lines.push(words.slice(i, i + n).join(' '));
                 }
                 if (!lines.length) return;
 
@@ -2895,7 +3089,7 @@
             // 11. EDIT SUBTITLES TAB (TAB 2)
             // =================================================================
             function applyGlobalOffset(delta) {
-                if (!state.subtitles.length) { toast('Offset කරන්න subtitles නැහැ.', 'warning'); return; }
+                if (!state.subtitles.length) { toast('Shift කරන්න subtitles නැහැ.', 'warning'); return; }
                 state.subtitles.forEach(s => {
                     const dur = Math.max(0.2, s.end - s.start);
                     s.start = Number(clamp(s.start + delta, 0, Math.max(0, state.duration - 0.2)).toFixed(2));
@@ -2910,7 +3104,7 @@
             function renderCueList() {
                 dom.cueCountBadge.textContent = String(state.subtitles.length);
                 if (!state.subtitles.length) {
-                    dom.cueList.innerHTML = `<div class="tip-box" style="text-align:center;padding:24px">තවම Subtitles නැහැ. <strong>Auto AI</strong> හෝ <strong>Tap-to-Sync</strong> වලින් හදන්න, නැත්නම් <strong>+ Add Line</strong> ඔබන්න.</div>`;
+                    dom.cueList.innerHTML = `<div class="tip-box" style="text-align:center;padding:22px">තවම Subtitles නැහැ. <strong>Auto AI</strong> හෝ <strong>Tap-to-Sync</strong> වලින් හදන්න, නැත්නම් <strong>+ Add Line</strong> ඔබන්න.</div>`;
                     return;
                 }
 
@@ -2922,12 +3116,12 @@
 
                     card.innerHTML = `
                         <div class="row" style="justify-content:space-between">
-                            <div class="row">
+                            <div class="row tap-seek-area" style="cursor:pointer" title="Tap to seek here">
                                 <span class="badge badge-gold">${idx + 1}</span>
                                 <span class="cue-range mono xs c-gold" style="font-weight:700">${fmtTime(sub.start)} → ${fmtTime(sub.end)}</span>
                             </div>
                             <div class="row">
-                                <button class="btn btn-surface btn-sm jump-btn" title="Play from here">▶ Play</button>
+                                <button class="btn btn-surface btn-sm jump-btn" title="Jump & Play">▶ Play</button>
                                 <button class="btn btn-danger btn-sm del-btn" title="Delete">✕</button>
                             </div>
                         </div>
@@ -2936,21 +3130,25 @@
                             <div class="nudge-box">
                                 <span class="c-muted">Start</span>
                                 <div class="row" style="gap:4px">
-                                    <button class="nudge-btn" data-f="start" data-d="-0.1">-0.1</button>
+                                    <button class="nudge-btn" data-f="start" data-d="-0.1">-0.1s</button>
                                     <span class="s-val mono">${sub.start.toFixed(1)}</span>
-                                    <button class="nudge-btn" data-f="start" data-d="0.1">+0.1</button>
+                                    <button class="nudge-btn" data-f="start" data-d="0.1">+0.1s</button>
                                 </div>
                             </div>
                             <div class="nudge-box">
                                 <span class="c-muted">End</span>
                                 <div class="row" style="gap:4px">
-                                    <button class="nudge-btn" data-f="end" data-d="-0.1">-0.1</button>
+                                    <button class="nudge-btn" data-f="end" data-d="-0.1">-0.1s</button>
                                     <span class="e-val mono">${sub.end.toFixed(1)}</span>
-                                    <button class="nudge-btn" data-f="end" data-d="0.1">+0.1</button>
+                                    <button class="nudge-btn" data-f="end" data-d="0.1">+0.1s</button>
                                 </div>
                             </div>
                         </div>
                     `;
+
+                    card.querySelector('.tap-seek-area').addEventListener('click', () => {
+                        seekTo(sub.start + 0.02);
+                    });
 
                     card.querySelector('.jump-btn').addEventListener('click', () => {
                         seekTo(sub.start + 0.02);
@@ -3029,18 +3227,24 @@
                 const st = state.style;
                 document.querySelectorAll('.preset-card').forEach(c => c.classList.toggle('active', c.dataset.preset === st.preset));
                 document.querySelectorAll('.anim-btn').forEach(b => b.classList.toggle('active', b.dataset.anim === st.animation));
+                dom.karaokeToggle.checked = st.karaoke;
                 renderFontSelect();
                 dom.fontSizeSlider.value = st.fontSize;
                 dom.fontSizeVal.textContent = `${st.fontSize}px`;
+                dom.posYSlider.value = Math.round(st.posY * 100);
+                dom.posYVal.textContent = `${Math.round(st.posY * 100)}%`;
                 dom.strokeSlider.value = st.strokeWidth;
                 dom.strokeVal.textContent = `${st.strokeWidth}px`;
                 dom.shadowSlider.value = st.shadowBlur;
                 dom.shadowVal.textContent = `${st.shadowBlur}px`;
-                dom.posYSlider.value = Math.round(st.posY * 100);
-                dom.posYVal.textContent = `${Math.round(st.posY * 100)}%`;
                 dom.textColorInput.value = st.textColor;
                 dom.highlightColorInput.value = st.highlightColor;
+                dom.strokeColorInput.value = st.strokeColor;
                 dom.boxBgToggle.checked = st.boxBg;
+                dom.boxBgControls.classList.toggle('hidden', !st.boxBg);
+                dom.boxBgColorInput.value = st.boxBgColor;
+                dom.boxBgOpacitySlider.value = Math.round(st.boxBgOpacity * 100);
+                dom.boxBgOpacityVal.textContent = `${Math.round(st.boxBgOpacity * 100)}%`;
                 requestSingleRender();
             }
 
@@ -3068,7 +3272,19 @@
             function addSticker(type, content, imgEl) {
                 const start = Number(clamp(state.currentTime, 0, Math.max(0, state.duration - 0.5)).toFixed(1));
                 const end = Number(clamp(start + 3.0, start + 0.5, state.duration).toFixed(1));
-                const stk = { id: uid('stk'), type, content, imgEl, x: 0.5, y: 0.30, size: type === 'emoji' ? 0.16 : 0.28, start, end, anim: 'pop' };
+                const stk = {
+                    id: uid('stk'),
+                    type,
+                    content,
+                    imgEl,
+                    x: 0.5,
+                    y: 0.30,
+                    size: type === 'emoji' ? 0.16 : 0.28,
+                    rotation: 0,
+                    start,
+                    end,
+                    anim: 'pop'
+                };
                 state.stickers.push(stk);
                 state.selectedStickerId = stk.id;
                 renderStickerList();
@@ -3102,22 +3318,28 @@
                             </div>
                             <button class="btn btn-danger btn-sm del-stk">✕</button>
                         </div>
-                        <div>
-                            <div class="field-label"><span>Size</span><span class="stk-sz-lbl mono c-gold">${Math.round(stk.size * 100)}%</span></div>
-                            <input type="range" class="stk-sz" min="8" max="65" value="${Math.round(stk.size * 100)}">
+                        <div class="grid-2">
+                            <div>
+                                <div class="field-label"><span>Size</span><span class="stk-sz-lbl mono c-gold">${Math.round(stk.size * 100)}%</span></div>
+                                <input type="range" class="stk-sz" min="8" max="65" value="${Math.round(stk.size * 100)}">
+                            </div>
+                            <div>
+                                <div class="field-label"><span>Rotate</span><span class="stk-rot-lbl mono c-gold">${stk.rotation || 0}°</span></div>
+                                <input type="range" class="stk-rot" min="-180" max="180" value="${stk.rotation || 0}">
+                            </div>
                         </div>
                         <div class="grid-2">
                             <div class="nudge-box">
                                 <span class="c-muted">Start (s)</span>
-                                <input type="number" step="0.1" min="0" max="${state.duration.toFixed(1)}" value="${stk.start.toFixed(1)}" class="stk-start mono" style="width:62px;background:var(--bg-base);border:1px solid var(--border);border-radius:6px;padding:3px 5px;text-align:right;font-size:11px">
+                                <input type="number" step="0.1" min="0" max="${state.duration.toFixed(1)}" value="${stk.start.toFixed(1)}" class="stk-start mono" style="width:62px;background:var(--bg-input);border:1px solid var(--border);border-radius:6px;padding:3px 5px;text-align:right;font-size:11px">
                             </div>
                             <div class="nudge-box">
                                 <span class="c-muted">End (s)</span>
-                                <input type="number" step="0.1" min="0.1" max="${state.duration.toFixed(1)}" value="${stk.end.toFixed(1)}" class="stk-end mono" style="width:62px;background:var(--bg-base);border:1px solid var(--border);border-radius:6px;padding:3px 5px;text-align:right;font-size:11px">
+                                <input type="number" step="0.1" min="0.1" max="${state.duration.toFixed(1)}" value="${stk.end.toFixed(1)}" class="stk-end mono" style="width:62px;background:var(--bg-input);border:1px solid var(--border);border-radius:6px;padding:3px 5px;text-align:right;font-size:11px">
                             </div>
                         </div>
-                        <div class="pill-grid-4">
-                            ${['pop', 'bounce', 'float', 'none'].map(a => `<button class="pill-btn stk-an ${stk.anim === a ? 'active' : ''}" data-a="${a}" style="min-height:30px;text-transform:capitalize">${a}</button>`).join('')}
+                        <div class="pill-grid-5">
+                            ${['pop', 'bounce', 'fade', 'float', 'none'].map(a => `<button class="pill-btn stk-an ${stk.anim === a ? 'active' : ''}" data-a="${a}" style="min-height:30px;text-transform:capitalize">${a}</button>`).join('')}
                         </div>
                     `;
 
@@ -3131,6 +3353,13 @@
                     card.querySelector('.stk-sz').addEventListener('input', (e) => {
                         stk.size = parseInt(e.target.value, 10) / 100;
                         card.querySelector('.stk-sz-lbl').textContent = `${e.target.value}%`;
+                        state.selectedStickerId = stk.id;
+                        requestSingleRender();
+                    });
+
+                    card.querySelector('.stk-rot').addEventListener('input', (e) => {
+                        stk.rotation = parseInt(e.target.value, 10);
+                        card.querySelector('.stk-rot-lbl').textContent = `${stk.rotation}°`;
                         state.selectedStickerId = stk.id;
                         requestSingleRender();
                     });
@@ -3161,7 +3390,7 @@
                 });
             }
 
-            // Direct Canvas Touch & Mouse Dragging
+            // Direct Touch & Mouse Dragging on Preview Canvas
             function getCanvasPointer(e) {
                 const rect = dom.previewCanvas.getBoundingClientRect();
                 const pt = e.touches ? e.touches[0] : e;
@@ -3172,7 +3401,7 @@
             }
 
             function onPointerDown(e) {
-                if (!state.videoLoaded && !state.isDemo) return;
+                if (state.isExporting || (!state.videoLoaded && !state.isDemo)) return;
                 const pos = getCanvasPointer(e);
                 const w = dom.previewCanvas.width;
                 const h = dom.previewCanvas.height;
@@ -3247,11 +3476,16 @@
             }
 
             // =================================================================
-            // 14. VIDEO EXPORT (4K / 1080p / 720p + GREEN SCREEN + .SRT)
+            // 14. BULLETPROOF ANDROID-SAFE EXPORT ENGINE
+            //     • Zero second <video> element — directly reuses previewVideo
+            //     • Cached single AudioContext + two GainNodes + captureStream fallback
+            //     • Exact even dimensions (strictly capped at 2160x3840 / 3840x2160)
+            //     • Smart 4K -> 1080p -> WebM -> 720p automatic fallback
+            //     • Persistent Save + Web Share result card
             // =================================================================
             function updateExportTargetUI() {
                 const { w, h } = calcExportSize(state.exportRes);
-                const mbps = state.exportRes >= 2160 ? '32 Mbps' : state.exportRes >= 1080 ? '16 Mbps' : '9 Mbps';
+                const mbps = state.exportRes >= 2160 ? '26 Mbps' : state.exportRes >= 1080 ? '14 Mbps' : '8 Mbps';
                 const mode = state.greenScreen ? ' • Green Screen (#00FF00)' : '';
                 dom.exportTargetInfo.textContent = `Target: ${w} × ${h} • 30 FPS • ${mbps}${mode}`;
             }
@@ -3270,148 +3504,424 @@
                 toast('.SRT file එක download වුණා!', 'success');
             }
 
-            async function startExport() {
-                if (!state.videoLoaded && !state.isDemo) {
-                    toast('Export කරන්න මුලින්ම Video එක Import කරන්න (හෝ Demo ඔබන්න).', 'warning');
-                    return;
-                }
-                if (state.isExporting) return;
+            /**
+             * Seeks the already-loaded previewVideo to targetTime with an 800ms safety timeout
+             * so Android Chrome never hangs waiting for 'seeked'.
+             */
+            function safeSeekPreviewVideo(video, targetTime, timeoutMs = 800) {
+                return new Promise((resolve) => {
+                    if (Math.abs((video.currentTime || 0) - targetTime) <= 0.03) {
+                        resolve();
+                        return;
+                    }
+                    let settled = false;
+                    const done = () => {
+                        if (settled) return;
+                        settled = true;
+                        video.removeEventListener('seeked', done);
+                        clearTimeout(timer);
+                        resolve();
+                    };
+                    const timer = setTimeout(done, timeoutMs);
+                    video.addEventListener('seeked', done, { once: true });
+                    try {
+                        video.currentTime = targetTime;
+                    } catch (_) {
+                        done();
+                    }
+                });
+            }
 
-                const mimeInfo = detectExportMime();
-                if (typeof MediaRecorder === 'undefined') {
-                    toast('මේ browser එකේ video export සපෝට් නැහැ. Chrome පාවිච්චි කරන්න.', 'error');
-                    return;
-                }
+            /**
+             * Lazily creates ONE shared AudioContext + MediaElementAudioSourceNode on previewVideo,
+             * routed through speakerGain (0 during export, 1 during preview) and exportGain (always 1)
+             * into MediaStreamAudioDestinationNode. Never calls createMediaElementSource twice.
+             */
+            async function initReusableAudioPipe(video) {
+                if (!video._audioPipe) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (!AC) return null;
+                    const audioCtx = new AC();
+                    const sourceNode = audioCtx.createMediaElementSource(video);
 
-                pauseVideo();
-                state.isExporting = true;
-                state.cancelExport = false;
-                dom.startExportBtn.disabled = true;
-                dom.exportReadyBox.classList.add('hidden');
-                dom.exportProgressBox.classList.remove('hidden');
+                    const speakerGain = audioCtx.createGain();
+                    speakerGain.gain.value = state.isMuted ? 0 : 1;
+
+                    const exportGain = audioCtx.createGain();
+                    exportGain.gain.value = 1;
+
+                    const exportDest = audioCtx.createMediaStreamDestination();
+
+                    sourceNode.connect(speakerGain);
+                    speakerGain.connect(audioCtx.destination);
+
+                    sourceNode.connect(exportGain);
+                    exportGain.connect(exportDest);
+
+                    video._audioPipe = { ctx: audioCtx, sourceNode, speakerGain, exportGain, exportDest };
+                }
+                if (video._audioPipe.ctx.state === 'suspended') {
+                    await video._audioPipe.ctx.resume();
+                }
+                return video._audioPipe;
+            }
+
+            /**
+             * Runs a single offscreen export render pass reusing dom.previewVideo directly.
+             */
+            async function executeExportPass(targetRes, codecInfo, useBitrate, audioTracks) {
+                const { w, h } = calcExportSize(targetRes);
+                const resTag = targetRes >= 2160 ? '4K' : `${targetRes}p`;
+                const bitrate = targetRes >= 2160 ? 26000000 : targetRes >= 1080 ? 14000000 : 8000000;
+                const totalDur = Math.max(0.25, state.duration);
+                const video = dom.previewVideo;
+
+                dom.exportStatusTxt.textContent = `Rendering ${resTag} (${w}×${h}) • ${codecInfo.label}...`;
                 dom.exportProgressFill.style.width = '0%';
                 dom.exportPctTxt.textContent = '0%';
-
-                const { w, h } = calcExportSize(state.exportRes);
-                const resTag = state.exportRes >= 2160 ? '4K' : `${state.exportRes}p`;
-                const bitrate = state.exportRes >= 2160 ? 32000000 : state.exportRes >= 1080 ? 16000000 : 9000000;
-                dom.exportStatusTxt.textContent = `Rendering ${resTag} (${w}×${h})...`;
+                dom.exportTimeTxt.textContent = `00:00.0 / ${fmtTime(totalDur)}`;
 
                 const offCanvas = document.createElement('canvas');
                 offCanvas.width = w;
                 offCanvas.height = h;
                 const offCtx = offCanvas.getContext('2d', { alpha: false });
 
-                let expVideo = null;
-                let audioCtx = null;
+                const canvasStream = offCanvas.captureStream(30);
+                const combinedStream = new MediaStream([
+                    ...canvasStream.getVideoTracks(),
+                    ...audioTracks
+                ]);
 
-                try {
-                    const tracks = [...offCanvas.captureStream(30).getVideoTracks()];
+                const recOpts = {};
+                if (codecInfo.mime) recOpts.mimeType = codecInfo.mime;
+                if (useBitrate) recOpts.videoBitsPerSecond = bitrate;
 
-                    if (!state.isDemo) {
-                        expVideo = document.createElement('video');
-                        expVideo.src = state.videoUrl;
-                        expVideo.playsInline = true;
-                        expVideo.crossOrigin = 'anonymous';
-                        expVideo.muted = false;
-                        expVideo.volume = 1;
+                const recorder = new MediaRecorder(combinedStream, recOpts);
+                const chunks = [];
+                let recError = null;
 
-                        await new Promise((resolve, reject) => {
-                            expVideo.onloadedmetadata = resolve;
-                            expVideo.onerror = () => reject(new Error('Export video load failed.'));
-                        });
+                recorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) chunks.push(e.data);
+                };
+                recorder.onerror = (ev) => {
+                    recError = ev?.error || new Error('MediaRecorder hardware encoder error');
+                };
 
+                const stoppedPromise = new Promise((resolve) => {
+                    recorder.onstop = () => {
+                        const finalMime = codecInfo.mime || recorder.mimeType || 'video/webm';
+                        resolve(new Blob(chunks, { type: finalMime }));
+                    };
+                });
+
+                // Prepare previewVideo at 0.0s (no second video element, no blob reload!)
+                if (!state.isDemo) {
+                    video.pause();
+                    video.playsInline = true;
+                    await safeSeekPreviewVideo(video, 0, 800);
+                    renderFrame(offCtx, w, h, video, 0, { isExport: true, greenScreen: state.greenScreen });
+                } else {
+                    renderFrame(offCtx, w, h, null, 0, { isExport: true, greenScreen: state.greenScreen });
+                }
+
+                // Start recording (if hardware encoder rejects 4K/codec, throws synchronously or via onerror)
+                recorder.start(250);
+
+                if (state.isDemo) {
+                    const wallStart = performance.now();
+                    await new Promise((resolve) => {
+                        function step() {
+                            if (state.cancelExport || recError) { resolve(); return; }
+                            const elapsed = (performance.now() - wallStart) / 1000;
+                            const clamped = Math.min(elapsed, totalDur);
+                            const pct = Math.min(100, Math.round((clamped / totalDur) * 100));
+                            dom.exportProgressFill.style.width = `${pct}%`;
+                            dom.exportPctTxt.textContent = `${pct}%`;
+                            dom.exportTimeTxt.textContent = `${fmtTime(clamped)} / ${fmtTime(totalDur)}`;
+                            renderFrame(offCtx, w, h, null, clamped, { isExport: true, greenScreen: state.greenScreen });
+                            if (elapsed >= totalDur) resolve();
+                            else requestAnimationFrame(step);
+                        }
+                        requestAnimationFrame(step);
+                    });
+                } else {
+                    await video.play();
+                    await new Promise((resolve) => {
+                        let finished = false;
+                        const finish = () => {
+                            if (finished) return;
+                            finished = true;
+                            video.removeEventListener('ended', onEnded);
+                            video.pause();
+                            resolve();
+                        };
+
+                        const onEnded = () => {
+                            renderFrame(offCtx, w, h, video, totalDur, { isExport: true, greenScreen: state.greenScreen });
+                            dom.exportProgressFill.style.width = '100%';
+                            dom.exportPctTxt.textContent = '100%';
+                            dom.exportTimeTxt.textContent = `${fmtTime(totalDur)} / ${fmtTime(totalDur)}`;
+                            finish();
+                        };
+                        video.addEventListener('ended', onEnded, { once: true });
+
+                        function drawLoop() {
+                            if (finished) return;
+                            if (state.cancelExport || recError) { finish(); return; }
+
+                            const t = video.currentTime || 0;
+                            const pct = Math.min(100, Math.round((t / totalDur) * 100));
+                            dom.exportProgressFill.style.width = `${pct}%`;
+                            dom.exportPctTxt.textContent = `${pct}%`;
+                            dom.exportTimeTxt.textContent = `${fmtTime(t)} / ${fmtTime(totalDur)}`;
+
+                            renderFrame(offCtx, w, h, video, t, { isExport: true, greenScreen: state.greenScreen });
+
+                            if (video.ended || t >= totalDur - 0.03) {
+                                finish();
+                                return;
+                            }
+                            requestAnimationFrame(drawLoop);
+                        }
+                        requestAnimationFrame(drawLoop);
+                    });
+                }
+
+                if (recorder.state !== 'inactive') {
+                    try { recorder.stop(); } catch (_) {}
+                }
+                const blob = await stoppedPromise;
+
+                // Stop ONLY the temporary canvas video tracks (keep shared audio destination tracks alive!)
+                canvasStream.getTracks().forEach(t => t.stop());
+
+                if (recError) throw recError;
+                if (!state.cancelExport && blob.size === 0) {
+                    throw new Error('Encoder එකෙන් හිස් video file එකක් හැදුණා.');
+                }
+
+                const actualMime = (blob.type || codecInfo.mime || '').toLowerCase();
+                const ext = actualMime.includes('mp4') ? 'mp4' : (actualMime.includes('webm') ? 'webm' : codecInfo.ext);
+
+                return { blob, w, h, resTag, ext, codecLabel: codecInfo.label, mimeType: blob.type || codecInfo.mime || 'video/mp4' };
+            }
+
+            async function startExport() {
+                if (!state.videoLoaded && !state.isDemo) {
+                    toast('Export කරන්න මුලින්ම Video එක Import කරන්න (හෝ Demo ඔබන්න).', 'warning');
+                    return;
+                }
+                if (state.isExporting) return;
+                if (typeof MediaRecorder === 'undefined') {
+                    toast('මේ browser එකේ video export සපෝට් නැහැ. Chrome පාවිච්චි කරන්න.', 'error');
+                    return;
+                }
+
+                const video = dom.previewVideo;
+
+                // Verify readyState >= 2 for real imported videos (Demo renders canvas directly)
+                if (!state.isDemo && video.readyState < 2) {
+                    toast('Video එක තවම load වෙමින් පවතී — තත්පරයක් ඉඳලා ආයේ Export ඔබන්න.', 'warning');
+                    return;
+                }
+
+                // 1. Save current playback state & pause preview cleanly
+                const savedTime = state.isDemo ? state.currentTime : (video.currentTime || 0);
+                const wasPlaying = state.isPlaying;
+                pauseVideo();
+
+                state.isExporting = true;
+                state.cancelExport = false;
+                dom.startExportBtn.disabled = true;
+                dom.exportReadyBox.classList.add('hidden');
+                dom.exportNoteBox.classList.add('hidden');
+                dom.exportProgressBox.classList.remove('hidden');
+
+                // 2. Bulletproof Android Audio Capture (Web Audio -> captureStream fallback -> clean video-only)
+                let audioTracks = [];
+                let tempCaptureTracks = [];
+                if (!state.isDemo) {
+                    try {
+                        const pipe = await initReusableAudioPipe(video);
+                        if (pipe) {
+                            // Keep video unmuted for audio graph, mute speaker output, keep exportGain at 1
+                            video.muted = false;
+                            video.volume = 1;
+                            pipe.speakerGain.gain.value = 0;
+                            pipe.exportGain.gain.value = 1;
+                            audioTracks = pipe.exportDest.stream.getAudioTracks();
+                        }
+                    } catch (_) {
+                        audioTracks = [];
+                    }
+
+                    // Fallback 1: previewVideo.captureStream() audio tracks
+                    if (!audioTracks.length) {
                         try {
-                            const AC = window.AudioContext || window.webkitAudioContext;
-                            audioCtx = new AC();
-                            if (audioCtx.state === 'suspended') await audioCtx.resume();
-                            const srcNode = audioCtx.createMediaElementSource(expVideo);
-                            const destNode = audioCtx.createMediaStreamDestination();
-                            srcNode.connect(destNode);
-                            destNode.stream.getAudioTracks().forEach(t => tracks.push(t));
+                            const cap = typeof video.captureStream === 'function'
+                                ? video.captureStream()
+                                : (typeof video.mozCaptureStream === 'function' ? video.mozCaptureStream() : null);
+                            if (cap) {
+                                tempCaptureTracks = cap.getAudioTracks();
+                                audioTracks = tempCaptureTracks;
+                            }
                         } catch (_) {
-                            // Continue gracefully for silent videos
+                            audioTracks = [];
                         }
                     }
 
-                    const recOpts = { videoBitsPerSecond: bitrate };
-                    if (mimeInfo.mime) recOpts.mimeType = mimeInfo.mime;
-
-                    const recorder = new MediaRecorder(new MediaStream(tracks), recOpts);
-                    const chunks = [];
-                    recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-                    const donePromise = new Promise(res => {
-                        recorder.onstop = () => res(new Blob(chunks, { type: mimeInfo.mime || 'video/webm' }));
-                    });
-
-                    recorder.start(250);
-                    const totalDur = Math.max(0.2, state.duration);
-                    const wallStart = performance.now();
-
-                    if (state.isDemo) {
-                        await new Promise(resolve => {
-                            function step() {
-                                if (state.cancelExport) { resolve(); return; }
-                                const elapsed = (performance.now() - wallStart) / 1000;
-                                const pct = Math.min(100, Math.round((elapsed / totalDur) * 100));
-                                dom.exportProgressFill.style.width = `${pct}%`;
-                                dom.exportPctTxt.textContent = `${pct}%`;
-                                renderFrame(offCtx, w, h, null, Math.min(elapsed, totalDur), { isExport: true, greenScreen: state.greenScreen });
-                                if (elapsed >= totalDur) resolve();
-                                else requestAnimationFrame(step);
-                            }
-                            requestAnimationFrame(step);
-                        });
-                    } else {
-                        expVideo.currentTime = 0;
-                        await expVideo.play();
-                        await new Promise(resolve => {
-                            const drawNext = () => {
-                                if (state.cancelExport || expVideo.ended) { resolve(); return; }
-                                const t = expVideo.currentTime;
-                                const pct = Math.min(100, Math.round((t / totalDur) * 100));
-                                dom.exportProgressFill.style.width = `${pct}%`;
-                                dom.exportPctTxt.textContent = `${pct}%`;
-                                renderFrame(offCtx, w, h, expVideo, t, { isExport: true, greenScreen: state.greenScreen });
-                                if ('requestVideoFrameCallback' in expVideo) expVideo.requestVideoFrameCallback(drawNext);
-                                else requestAnimationFrame(drawNext);
-                            };
-                            expVideo.onended = () => {
-                                renderFrame(offCtx, w, h, expVideo, totalDur, { isExport: true, greenScreen: state.greenScreen });
-                                resolve();
-                            };
-                            if ('requestVideoFrameCallback' in expVideo) expVideo.requestVideoFrameCallback(drawNext);
-                            else requestAnimationFrame(drawNext);
-                        });
+                    // Fallback 2: Clean video-only export with gentle Sinhala notice
+                    if (!audioTracks.length) {
+                        dom.exportNoteBox.textContent = '🔇 මේ device/browser එකේ direct audio capture සීමා කරලා තියෙනවා — Video + Subtitles (silent) විදියට export කරනවා.';
+                        dom.exportNoteBox.classList.remove('hidden');
+                        toast('🔇 Audio capture සපෝට් නැහැ — Video-only export කරනවා.', 'warning');
                     }
+                }
 
-                    if (recorder.state !== 'inactive') recorder.stop();
-                    const blob = await donePromise;
+                // 3. Build Smart Resolution + Codec Fallback Plan
+                const codecs = getSupportedExportCodecs();
+                const primaryCodec = codecs[0];
+                const webmCodec = codecs.find(c => c.ext === 'webm') || codecs[codecs.length - 1];
+                const defaultCodec = { mime: '', ext: 'webm', label: 'Auto' };
+
+                const attempts = [
+                    { res: state.exportRes, codec: primaryCodec, useBitrate: true, fallbackToast: '', note: '' },
+                    { res: state.exportRes, codec: primaryCodec, useBitrate: false, fallbackToast: '', note: '⚙️ Bitrate ස්වයංක්‍රීයව ගලපා නැවත උත්සාහ කරමින්...' }
+                ];
+
+                if (state.exportRes > 1080) {
+                    attempts.push({
+                        res: 1080,
+                        codec: primaryCodec,
+                        useBitrate: false,
+                        fallbackToast: '⚠️ මේ phone එකේ 4K encoder limit එක නිසා 1080p HD වලින් export කරනවා!',
+                        note: '⚠️ මේ phone එකේ 4K hardware encoder cap එක නිසා ස්වයංක්‍රීයව 1080p HD වෙත මාරු වුණා.'
+                    });
+                }
+                if (webmCodec.mime !== primaryCodec.mime) {
+                    attempts.push({
+                        res: Math.min(state.exportRes, 1080),
+                        codec: webmCodec,
+                        useBitrate: false,
+                        fallbackToast: '⚙️ MP4 encoder වෙනුවට 1080p WebM වලින් export කරනවා...',
+                        note: '⚙️ MP4 encoder අසාර්ථක නිසා ස්වයංක්‍රීයව 1080p WebM වලින් export කරමින්...'
+                    });
+                }
+                attempts.push({
+                    res: Math.min(state.exportRes, 720),
+                    codec: defaultCodec,
+                    useBitrate: false,
+                    fallbackToast: '⚙️ 720p Compatibility mode වලින් export කරනවා...',
+                    note: '⚙️ Compatibility mode (720p) වලින් export කරමින්...'
+                });
+
+                let result = null;
+                let lastErr = null;
+
+                try {
+                    for (let i = 0; i < attempts.length; i++) {
+                        if (state.cancelExport) break;
+                        const att = attempts[i];
+                        if (att.note) {
+                            dom.exportNoteBox.textContent = att.note;
+                            dom.exportNoteBox.classList.remove('hidden');
+                        }
+                        if (att.fallbackToast) {
+                            toast(att.fallbackToast, 'warning');
+                        }
+                        try {
+                            result = await executeExportPass(att.res, att.codec, att.useBitrate, audioTracks);
+                            break;
+                        } catch (err) {
+                            lastErr = err;
+                            if (state.cancelExport) break;
+                        }
+                    }
 
                     if (state.cancelExport) {
                         toast('Export cancel කළා.', 'info');
-                    } else {
+                    } else if (result && result.blob) {
                         if (state.exportUrl) URL.revokeObjectURL(state.exportUrl);
-                        state.exportUrl = URL.createObjectURL(blob);
-                        const mb = (blob.size / (1024 * 1024)).toFixed(2);
+                        state.exportBlob = result.blob;
+                        state.exportMime = result.mimeType;
+                        state.exportUrl = URL.createObjectURL(result.blob);
+
+                        const mb = (result.blob.size / (1024 * 1024)).toFixed(2);
                         const suffix = state.greenScreen ? '_GreenScreen' : '';
-                        const fileName = `KOKIsub_AI_${resTag}${suffix}.${mimeInfo.ext}`;
+                        const fileName = `KOKIsub_AI_${result.resTag}${suffix}.${result.ext}`;
+                        state.exportFileName = fileName;
 
                         dom.downloadExportLink.href = state.exportUrl;
                         dom.downloadExportLink.download = fileName;
-                        dom.exportReadyMeta.textContent = `${w}×${h} • ${mimeInfo.label} • ${mb} MB`;
+                        dom.exportReadyExtBadge.textContent = `.${result.ext.toUpperCase()}`;
+                        dom.exportReadyRes.textContent = `${result.w}×${result.h}`;
+                        dom.exportReadySize.textContent = `${mb} MB`;
+                        dom.exportReadyCodec.textContent = result.codecLabel;
                         dom.exportReadyBox.classList.remove('hidden');
-                        dom.downloadExportLink.click();
-                        toast(`${resTag} Video Export සාර්ථකයි! (${mb} MB)`, 'success');
+
+                        // Show Share button if Web Share API is available
+                        dom.shareExportBtn.classList.toggle('hidden', typeof navigator.share !== 'function');
+
+                        // Trigger auto-download AND keep persistent manual Save + Share card visible
+                        try { dom.downloadExportLink.click(); } catch (_) {}
+                        toast(`✅ Export සාර්ථකයි! ${result.resTag} (${mb} MB)`, 'success');
+                    } else {
+                        throw lastErr || new Error('Browser encoder එකෙන් video export කරන්න බැරි වුණා.');
                     }
                 } catch (err) {
-                    toast(`Export අසාර්ථකයි: ${err.message || '4K RAM මදි නම් 1080p try කරන්න.'}`, 'error');
+                    const msg = err?.message || 'Unknown error';
+                    toast(`Export අසාර්ථකයි: ${msg}`, 'error');
+                    dom.exportNoteBox.textContent = `❌ Export අසාර්ථකයි: ${msg}. 1080p HD හෝ 720p Fast තෝරලා ආයේ try කරන්න.`;
+                    dom.exportNoteBox.classList.remove('hidden');
                 } finally {
-                    if (expVideo) { expVideo.pause(); expVideo.src = ''; }
-                    if (audioCtx) audioCtx.close().catch(() => {});
+                    // Clean up temporary captureStream tracks if fallback was used
+                    tempCaptureTracks.forEach(t => { try { t.stop(); } catch (_) {} });
+
+                    // 4. Restore preview playback state cleanly
                     state.isExporting = false;
                     dom.startExportBtn.disabled = false;
                     dom.exportProgressBox.classList.add('hidden');
+
+                    if (!state.isDemo && state.videoLoaded) {
+                        video.pause();
+                        applySpeakerMuteState();
+                        await safeSeekPreviewVideo(video, savedTime, 800);
+                        state.currentTime = savedTime;
+                    } else if (state.isDemo) {
+                        state.currentTime = savedTime;
+                    }
+                    syncTransportUI();
+                    drawPreviewNow();
+                    if (wasPlaying) playVideo();
+                }
+            }
+
+            async function shareExportedVideo() {
+                if (!state.exportBlob) {
+                    toast('Share කරන්න exported video එකක් නැහැ.', 'warning');
+                    return;
+                }
+                if (typeof navigator.share !== 'function') {
+                    toast('මේ browser එකේ Direct Share සපෝට් නැහැ. "Save Video to Phone" ඔබලා save කරගන්න.', 'info');
+                    return;
+                }
+                try {
+                    const file = new File([state.exportBlob], state.exportFileName || 'KOKIsub_AI_Video.mp4', {
+                        type: state.exportMime || state.exportBlob.type || 'video/mp4'
+                    });
+                    if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            files: [file],
+                            title: 'KOKI sub AI✨️ Video',
+                            text: 'Created with KOKI sub AI✨️'
+                        });
+                    } else {
+                        toast('මේ browser එකෙන් video file direct share කරන්න බැහැ. "Save Video to Phone" ඔබන්න.', 'warning');
+                    }
+                } catch (err) {
+                    if (err && err.name !== 'AbortError') {
+                        toast('Share කරන්න බැරි වුණා — "Save Video to Phone" ඔබලා save කරගන්න.', 'warning');
+                    }
                 }
             }
 
@@ -3421,35 +3931,44 @@
             function downloadStandaloneHtml() {
                 try {
                     const clone = document.documentElement.cloneNode(true);
-                    // Remove dynamic blob links & transient runtime UI state
                     clone.querySelectorAll('[data-dynamic="1"]').forEach(n => n.remove());
 
+                    // Hide all runtime dynamic panels/modals/errors
                     const hideIds = [
                         'settingsModal', 'aiProgressBox', 'aiErrorBox', 'modelStatusBox',
-                        'exportProgressBox', 'exportReadyBox', 'modalKeyResult',
-                        'tapActiveBox', 'clearConfirmBar', 'resBadge', 'snapGuideV', 'headerKeyDot'
+                        'exportProgressBox', 'exportNoteBox', 'exportReadyBox', 'modalKeyResult',
+                        'tapActiveBox', 'clearConfirmBar', 'resBadge', 'snapGuideV', 'headerKeyDot',
+                        'boxBgControls', 'volOffIcon', 'quickTestBtn'
                     ];
                     hideIds.forEach(id => {
                         const el = clone.querySelector('#' + id);
                         if (el) el.classList.add('hidden');
                     });
 
-                    const emptyOv = clone.querySelector('#emptyOverlay');
-                    if (emptyOv) emptyOv.classList.remove('hidden');
+                    const showIds = ['emptyOverlay', 'volOnIcon', 'apiSetupBox'];
+                    showIds.forEach(id => {
+                        const el = clone.querySelector('#' + id);
+                        if (el) el.classList.remove('hidden');
+                    });
 
-                    const clearHtmlIds = ['toastStack', 'cueList', 'stickerList', 'emojiGrid'];
-                    clearHtmlIds.forEach(id => {
+                    // Clear runtime dynamic lists and user secrets
+                    ['toastStack', 'cueList', 'stickerList', 'emojiGrid'].forEach(id => {
                         const el = clone.querySelector('#' + id);
                         if (el) el.innerHTML = '';
                     });
 
-                    // Never serialize user API keys or scripts into the downloaded public index.html
                     ['inlineApiKeyInput', 'modalApiKeyInput', 'refScriptInput', 'tapScriptInput'].forEach(id => {
                         const inp = clone.querySelector('#' + id);
                         if (inp) { inp.value = ''; inp.removeAttribute('value'); inp.textContent = ''; }
                     });
 
-                    const vid = clone.querySelector('#sourceVideo');
+                    // Reset default 1080p HD active quality button
+                    clone.querySelectorAll('.quality-card').forEach(c => {
+                        c.classList.toggle('active', c.getAttribute('data-res') === '1080');
+                    });
+
+                    // Reset previewVideo & previewCanvas cleanly
+                    const vid = clone.querySelector('#previewVideo');
                     if (vid) vid.removeAttribute('src');
 
                     const canvas = clone.querySelector('#previewCanvas');
@@ -3504,8 +4023,7 @@
                 dom.scrubber.addEventListener('input', (e) => seekTo(parseFloat(e.target.value)));
                 dom.muteBtn.addEventListener('click', () => {
                     state.isMuted = !state.isMuted;
-                    dom.sourceVideo.muted = state.isMuted;
-                    dom.muteBtn.textContent = state.isMuted ? '🔇' : '🔊';
+                    applySpeakerMuteState();
                 });
                 dom.centerBtn.addEventListener('click', () => {
                     state.style.posX = 0.5;
@@ -3559,9 +4077,10 @@
                 dom.tapUndoBtn.addEventListener('click', handleTapUndo);
                 dom.tapFinishBtn.addEventListener('click', finishTapSync);
 
-                // Tab 2: Edit
-                dom.offsetMinusBtn.addEventListener('click', () => applyGlobalOffset(-0.2));
-                dom.offsetPlusBtn.addEventListener('click', () => applyGlobalOffset(0.2));
+                // Tab 2: Edit & Global Shift
+                document.querySelectorAll('.global-offset-btn').forEach(b => {
+                    b.addEventListener('click', () => applyGlobalOffset(parseFloat(b.dataset.offset)));
+                });
                 dom.addCueBtn.addEventListener('click', () => {
                     const s = Number(clamp(state.currentTime, 0, Math.max(0, state.duration - 0.5)).toFixed(2));
                     const e = Number(clamp(s + 2.0, s + 0.4, state.duration).toFixed(2));
@@ -3588,11 +4107,13 @@
                 });
                 document.querySelectorAll('.anim-btn').forEach(b => {
                     b.addEventListener('click', () => {
-                        const a = b.dataset.anim;
-                        state.style.animation = a;
-                        state.style.karaoke = (a === 'karaoke' || a === 'pop');
+                        state.style.animation = b.dataset.anim;
                         syncStyleUI();
                     });
+                });
+                dom.karaokeToggle.addEventListener('change', (e) => {
+                    state.style.karaoke = e.target.checked;
+                    requestSingleRender();
                 });
                 dom.fontSelect.addEventListener('change', (e) => {
                     const found = state.fonts.find(f => f.name === e.target.value);
@@ -3610,6 +4131,11 @@
                     dom.fontSizeVal.textContent = `${state.style.fontSize}px`;
                     requestSingleRender();
                 });
+                dom.posYSlider.addEventListener('input', (e) => {
+                    state.style.posY = parseInt(e.target.value, 10) / 100;
+                    dom.posYVal.textContent = `${e.target.value}%`;
+                    requestSingleRender();
+                });
                 dom.strokeSlider.addEventListener('input', (e) => {
                     state.style.strokeWidth = parseInt(e.target.value, 10);
                     dom.strokeVal.textContent = `${state.style.strokeWidth}px`;
@@ -3620,14 +4146,20 @@
                     dom.shadowVal.textContent = `${state.style.shadowBlur}px`;
                     requestSingleRender();
                 });
-                dom.posYSlider.addEventListener('input', (e) => {
-                    state.style.posY = parseInt(e.target.value, 10) / 100;
-                    dom.posYVal.textContent = `${e.target.value}%`;
-                    requestSingleRender();
-                });
                 dom.textColorInput.addEventListener('input', (e) => { state.style.textColor = e.target.value; requestSingleRender(); });
                 dom.highlightColorInput.addEventListener('input', (e) => { state.style.highlightColor = e.target.value; requestSingleRender(); });
-                dom.boxBgToggle.addEventListener('change', (e) => { state.style.boxBg = e.target.checked; requestSingleRender(); });
+                dom.strokeColorInput.addEventListener('input', (e) => { state.style.strokeColor = e.target.value; requestSingleRender(); });
+                dom.boxBgToggle.addEventListener('change', (e) => {
+                    state.style.boxBg = e.target.checked;
+                    dom.boxBgControls.classList.toggle('hidden', !state.style.boxBg);
+                    requestSingleRender();
+                });
+                dom.boxBgColorInput.addEventListener('input', (e) => { state.style.boxBgColor = e.target.value; requestSingleRender(); });
+                dom.boxBgOpacitySlider.addEventListener('input', (e) => {
+                    state.style.boxBgOpacity = parseInt(e.target.value, 10) / 100;
+                    dom.boxBgOpacityVal.textContent = `${e.target.value}%`;
+                    requestSingleRender();
+                });
 
                 // Tab 4: Stickers
                 dom.uploadStickerBtn.addEventListener('click', () => dom.stickerInput.click());
@@ -3666,16 +4198,21 @@
                 dom.startExportBtn.addEventListener('click', startExport);
                 dom.cancelExportBtn.addEventListener('click', () => { state.cancelExport = true; });
                 dom.downloadSrtBtn.addEventListener('click', exportSrt);
+                dom.shareExportBtn.addEventListener('click', shareExportedVideo);
 
                 // Settings Modal
                 dom.openSettingsBtn.addEventListener('click', () => {
                     dom.modalKeyResult.classList.add('hidden');
                     dom.modalApiKeyInput.value = state.apiKey;
+                    dom.modalApiKeyInput.type = 'password';
                     dom.settingsModal.classList.remove('hidden');
                 });
                 dom.closeSettingsBtn.addEventListener('click', () => dom.settingsModal.classList.add('hidden'));
                 dom.settingsModal.addEventListener('click', (e) => {
                     if (e.target === dom.settingsModal) dom.settingsModal.classList.add('hidden');
+                });
+                dom.toggleKeyVisBtn.addEventListener('click', () => {
+                    dom.modalApiKeyInput.type = dom.modalApiKeyInput.type === 'password' ? 'text' : 'password';
                 });
                 dom.modalSaveKeyBtn.addEventListener('click', () => {
                     saveApiKey(dom.modalApiKeyInput.value);
@@ -3715,11 +4252,10 @@
                 syncStyleUI();
                 renderCueList();
                 renderStickerList();
-                dom.exportMimeBadge.textContent = detectExportMime().label;
+                dom.exportMimeBadge.textContent = getSupportedExportCodecs()[0].label;
                 bindEvents();
                 resizePreviewCanvas();
 
-                // Auto-discover active Gemini models silently in background if key is already saved
                 if (state.apiKey && navigator.onLine) {
                     fetchActiveGeminiModels(state.apiKey)
                         .then(active => {
